@@ -2,7 +2,7 @@
 
 Radar pessoal de oportunidades para um estudante de Engenharia da Computação: estágios, bolsas de pesquisa, programas de verão no exterior, mestrado, congressos/revistas para publicação e desafios. Cada oportunidade vira um ponto num radar triangular, e **quanto mais perto do centro, mais perto do prazo final**.
 
-Backend em **Django**, frontend em **TypeScript** (sem framework), pronto para deploy no **Vercel**.
+Backend em **Django**, frontend em **TypeScript** (sem framework).
 
 ## Funcionalidades
 
@@ -19,7 +19,7 @@ Backend em **Django**, frontend em **TypeScript** (sem framework), pronto para d
 ```
 radar-delta/
 ├── manage.py
-├── requirements.txt          # Django + WhiteNoise (o que o Vercel instala)
+├── requirements.txt          # Django + WhiteNoise
 ├── radar_delta/              # projeto Django (settings, urls, wsgi)
 ├── radar/                    # app principal
 │   ├── data/planilha.json    # exportação da planilha de oportunidades (fonte dos dados)
@@ -56,7 +56,7 @@ pip install openpyxl
 python manage.py importar_planilha caminho/para/oportunidades.xlsx
 ```
 
-Depois é só fazer commit e push: o Vercel publica a nova versão sozinho.
+Depois é só fazer commit e push.
 
 ### Marcações
 
@@ -84,23 +84,13 @@ npm run watch     # recompila a cada mudança
 npm run build     # checa os tipos e gera o bundle minificado
 ```
 
-O bundle (`radar/static/radar/js/app.js`) fica versionado, então o deploy não precisa de Node.
+O bundle (`radar/static/radar/js/app.js`) fica versionado, então rodar o site não precisa de Node.
 
 Testes:
 
 ```bash
 python manage.py test
 ```
-
-## Deploy no Vercel
-
-O Vercel detecta projetos Django sozinho (pelo `manage.py`), instala o `requirements.txt`, roda o `collectstatic` e serve os arquivos estáticos pela CDN.
-
-1. Em [vercel.com/new](https://vercel.com/new), importe o repositório `radar-delta`.
-2. Em **Environment Variables**, adicione `DJANGO_SECRET_KEY` com um valor aleatório e longo.
-3. Clique em **Deploy**.
-
-Para usar um domínio próprio, adicione-o em `DJANGO_ALLOWED_HOSTS` (separado por vírgula). Domínios `*.vercel.app` já são aceitos.
 
 ## Stack
 
