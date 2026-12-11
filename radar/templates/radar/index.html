@@ -1,0 +1,88 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Delta</title>
+<meta name="description" content="Radar pessoal de oportunidades: estágios, bolsas, programas de verão no exterior, mestrado, congressos e desafios, com a distância ao centro indicando quanto falta para o prazo.">
+<meta name="theme-color" content="#07080D">
+<link rel="icon" href="{% static 'radar/img/favicon.svg' %}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'radar/css/radar.css' %}">
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="brand">
+   <img src="{% static 'radar/img/favicon.svg' %}" width="34" height="34" alt="">
+   <h1>Radar Delta</h1>
+  </div>
+  <span id="sync" class="pill"><i></i><span>Carregando…</span></span>
+  <a class="btn" href="{% url 'radar:oportunidades' %}" target="_blank" rel="noopener">Abrir dados</a>
+ </div>
+</header>
+
+<section class="hero band">
+ <div class="wrap">
+  <svg id="radar" viewBox="-10 20 620 520" role="img" aria-label="Radar das oportunidades: quanto mais perto do centro, mais perto do prazo"></svg>
+  <div class="next">
+   <h2 id="headline">Próximos prazos</h2>
+   <p class="sub" id="subline">Quanto mais perto do centro do radar, mais perto do prazo final.</p>
+   <button class="count" id="first" type="button" hidden></button>
+   <ul class="dl" id="list"></ul>
+   <div class="stats" id="stats"></div>
+  </div>
+ </div>
+</section>
+
+<div class="bar band">
+ <div class="wrap">
+  <div class="chips" id="chips" role="toolbar" aria-label="Categorias"></div>
+  <input id="q" type="search" placeholder="Buscar por título, organização, área…" aria-label="Buscar">
+  <select id="fstatus" aria-label="Filtrar por status">
+   <option value="ativas">Em aberto</option>
+   <option value="todas">Todas</option>
+   <option value="inscrito">Já me inscrevi</option>
+   <option value="interesse">Marcadas como interesse</option>
+  </select>
+ </div>
+</div>
+
+<main class="band"><div class="wrap"><div id="grid"></div></div></main>
+
+<section class="crew band">
+ <div class="wrap">
+  <div>
+   <h2 id="crew-title">Delta, tripulante de dados</h2>
+   <div id="crew-text"></div>
+   <div class="links" id="crew-links"></div>
+   <div class="tl" id="tl"></div>
+  </div>
+  <div class="sk" id="skills"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap"><span>Varredura automática toda sexta, com resumo pronto às 8h (horário da Bahia).</span><span id="stamp"></span></div></footer>
+
+<div id="det" aria-hidden="true">
+ <div class="scrim" id="scrim"></div>
+ <aside role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="hd"><span id="dcat" class="pill"></span><button class="x" id="dx" type="button" aria-label="Fechar">×</button></div>
+  <h2 id="dt"></h2>
+  <div id="dorg" style="color:var(--mute)"></div>
+  <dl id="dl"></dl>
+  <div class="ctl">
+   <label for="dstatus">Status</label>
+   <select id="dstatus"></select>
+   <div class="row"><input type="checkbox" id="ddone"><label for="ddone" id="ddonel" style="color:var(--ink)">Já me inscrevi</label></div>
+   <p class="note" id="dnote"></p>
+  </div>
+  <a class="btn main go" id="dgo" target="_blank" rel="noopener">Abrir página oficial</a>
+ </aside>
+</div>
+
+<script type="module" src="{% static 'radar/js/app.js' %}" data-api="{% url 'radar:oportunidades' %}" data-perfil="{% url 'radar:perfil' %}" id="app-script"></script>
+</body>
+</html>

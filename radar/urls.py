@@ -1,0 +1,10 @@
+from django.urls import path
+
+from . import views
+
+app_name = "radar"
+urlpatterns = [
+    path("", views.index, name="index"),
+    path("api/oportunidades/", views.oportunidades, name="oportunidades"),
+    path("api/perfil/", views.perfil, name="perfil"),
+]

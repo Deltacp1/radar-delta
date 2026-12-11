@@ -1,0 +1,239 @@
+import { desenharRadar } from './radar';
+import { lerFiltros, lerMarcacoes, salvarFiltros, salvarMarcacao } from './marcacoes';
+import type { Categoria, CatKey, Item, Perfil, RespostaApi } from './types';
+import { $, cor, diasAte, esc, fmtData, parseData, rotuloDias } from './util';
+
+const script = document.getElementById('app-script') as HTMLScriptElement;
+const API = script.dataset.api ?? '/api/oportunidades/';
+const API_PERFIL = script.dataset.perfil ?? '/api/perfil/';
+
+const INSCRITOS = ['Inscrito', 'Em processo', 'Enviado', 'Aprovado', 'Aceito'];
+const INICIAIS = ['Nova', 'Interessado', 'Aguardando edital', 'Edital aberto', 'Aguardando chamada', 'Aberta'];
+
+let dados: RespostaApi | null = null;
+let cats: Categoria[] = [];
+let nomeCat: Record<string, string> = {};
+let itens: Item[] = [];
+let atual = 'all';
+let selecionado: Item | null = null;
+
+const fstatus = $<HTMLSelectElement>('fstatus');
+const busca = $<HTMLInputElement>('q');
+const det = $('det');
+
+const filtros = lerFiltros();
+if (filtros.cat) atual = filtros.cat;
+if (filtros.st) fstatus.value = filtros.st;
+
+/** Junta os dados da API com as marcações locais e calcula os dias restantes. */
+function montar(): void {
+  if (!dados) return;
+  const marcas = lerMarcacoes();
+  itens = dados.itens.map((base) => {
+    const m = marcas[base.chave];
+    const status = m?.status ?? base.status;
+    const feito = typeof m?.feito === 'boolean' ? m.feito : base.feito;
+    const dias = diasAte(parseData(base.prazo));
+    return {
+      ...base,
+      status,
+      feito,
+      marcada: !!m,
+      dias,
+      encerrada: dados!.status_encerrados.includes(status) || (dias !== null && dias < 0),
+    };
+  });
+  render();
+}
+
+function render(): void {
+  const abertas = itens.filter((i) => !i.encerrada);
+  desenharRadar($('radar') as unknown as SVGSVGElement, cats, abertas);
+
+  const comData = abertas.filter((i) => i.dias !== null).sort((a, b) => a.dias! - b.dias!);
+  const primeiro = comData[0];
+  const fb = $<HTMLButtonElement>('first');
+  if (primeiro) {
+    fb.innerHTML = `<b>${primeiro.dias}</b><span><span class="t">${primeiro.dias === 1 ? 'dia' : 'dias'} para ${esc(primeiro.titulo)}</span><span class="o">${esc(primeiro.organizacao)} · prazo ${esc(fmtData(parseData(primeiro.prazo)))}</span></span>`;
+    fb.dataset.k = primeiro.chave;
+    fb.hidden = false;
+  } else {
+    fb.hidden = true;
+  }
+
+  $('list').innerHTML = comData.slice(1, 6).map((i) =>
+    `<li><button type="button" data-k="${esc(i.chave)}"><span class="d" style="color:${cor(i.categoria)}">${i.dias}<small>d</small></span><span class="n">${esc(i.titulo)} <em>· ${esc(i.organizacao)}</em></span></button></li>`,
+  ).join('');
+
+  const stats: [number, string][] = [
+    [abertas.filter((i) => i.categoria !== 'pub' && i.categoria !== 'mes').length, 'oportunidades abertas'],
+    [comData.filter((i) => i.dias! <= 21).length, 'prazos em 3 semanas'],
+    [abertas.filter((i) => i.aderencia === 'Alta').length, 'com aderência alta'],
+    [itens.filter((i) => i.feito).length, 'inscrições feitas'],
+  ];
+  $('stats').innerHTML = stats.map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join('');
+
+  const conta = (k: string) => itens.filter((i) => (k === 'all' || i.categoria === k) && !i.encerrada).length;
+  const chips: { chave: string; nome: string }[] = [{ chave: 'all', nome: 'Tudo' }, ...cats];
+  $('chips').innerHTML = chips.map((c) =>
+    `<button class="chip" type="button" data-c="${c.chave}" aria-pressed="${atual === c.chave}">${c.chave !== 'all' ? `<i style="background:${cor(c.chave as CatKey)}"></i>` : ''}${esc(c.nome)} <b>${conta(c.chave)}</b></button>`,
+  ).join('');
+
+  renderGrade();
+}
+
+function renderGrade(): void {
+  const q = busca.value.trim().toLowerCase();
+  const st = fstatus.value;
+  let l = itens.filter((i) => atual === 'all' || i.categoria === atual);
+  if (st === 'ativas') l = l.filter((i) => !i.encerrada);
+  if (st === 'inscrito') l = l.filter((i) => i.feito || INSCRITOS.includes(i.status));
+  if (st === 'interesse') l = l.filter((i) => i.status === 'Interessado');
+  if (q) l = l.filter((i) => [i.titulo, i.organizacao, i.area, i.por_que, i.local].join(' ').toLowerCase().includes(q));
+  l.sort((a, b) =>
+    (Number(a.encerrada) - Number(b.encerrada)) ||
+    ((a.dias ?? 9999) - (b.dias ?? 9999)) ||
+    (Number(b.aderencia === 'Alta') - Number(a.aderencia === 'Alta')));
+
+  const g = $('grid');
+  if (!l.length) {
+    g.innerHTML = `<div class="empty">${atual === 'bol' || atual === 'des'
+      ? 'Nenhuma oportunidade aberta nesta categoria agora. A varredura de sexta procura de novo.'
+      : 'Nada com esses filtros.'}</div>`;
+    return;
+  }
+  g.innerHTML = l.map((i) => {
+    const quente = i.dias !== null && i.dias >= 0 && i.dias <= 7;
+    const nome = nomeCat[i.categoria];
+    const prazo = i.dias !== null
+      ? `<span class="tag ${quente ? 'hot' : ''}">${esc(rotuloDias(i.dias))}</span>`
+      : i.prazo_texto ? `<span class="tag">${esc(i.prazo_texto.length > 34 ? i.prazo_texto.slice(0, 32) + '…' : i.prazo_texto)}</span>` : '';
+    return `<button class="card" type="button" data-k="${esc(i.chave)}" style="--c:${cor(i.categoria)}">
+      <div class="top"><span class="cat"><i></i>${esc(nome)}</span><span>${esc(i.tipo !== nome ? i.tipo : '')}</span></div>
+      <h3>${esc(i.titulo)}</h3><div class="org">${esc(i.organizacao)}</div>${i.por_que ? `<p class="why">${esc(i.por_que)}</p>` : ''}
+      <div class="meta">${prazo}
+      ${i.aderencia ? `<span class="tag ${i.aderencia === 'Alta' ? 'alta' : ''}">Aderência ${esc(i.aderencia.toLowerCase())}</span>` : ''}
+      <span class="tag st">${esc(i.status)}${i.feito ? ' ✓' : ''}</span></div></button>`;
+  }).join('');
+}
+
+/* ficha de detalhe */
+function abrirFicha(chave: string): void {
+  const it = itens.find((i) => i.chave === chave);
+  if (!it) return;
+  selecionado = it;
+  $('dcat').innerHTML = `<i style="background:${cor(it.categoria)}"></i>${esc(nomeCat[it.categoria])}`;
+  $('dt').textContent = it.titulo;
+  $('dorg').textContent = it.organizacao;
+  const linhas: [string, string][] = [['Por que combina', it.por_que], ...it.campos].filter(([, v]) => v && v !== '—') as [string, string][];
+  $('dl').innerHTML = linhas.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') +
+    (it.dias !== null ? `<dt>Faltam</dt><dd><b style="color:var(--acc-t)">${esc(rotuloDias(it.dias))}</b></dd>` : '');
+
+  const opcoes = it.status_possiveis.includes(it.status) ? it.status_possiveis : [it.status, ...it.status_possiveis];
+  const ds = $<HTMLSelectElement>('dstatus');
+  ds.innerHTML = opcoes.map((s) => `<option ${s === it.status ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  $<HTMLInputElement>('ddone').checked = it.feito;
+  $('ddonel').textContent = it.rotulo_feito;
+  $('dnote').textContent = it.marcada
+    ? 'Marcação salva neste navegador.'
+    : 'Suas marcações ficam salvas neste navegador.';
+
+  const go = $<HTMLAnchorElement>('dgo');
+  go.hidden = !it.link;
+  if (it.link) go.href = it.link;
+
+  det.classList.add('open');
+  det.setAttribute('aria-hidden', 'false');
+  $('dx').focus();
+}
+
+function fecharFicha(): void {
+  det.classList.remove('open');
+  det.setAttribute('aria-hidden', 'true');
+  selecionado = null;
+}
+
+function salvarFicha(): void {
+  if (!selecionado) return;
+  const status = $<HTMLSelectElement>('dstatus').value;
+  const feito = $<HTMLInputElement>('ddone').checked;
+  const chave = selecionado.chave;
+  const ok = salvarMarcacao(chave, status, feito);
+  montar();
+  selecionado = itens.find((i) => i.chave === chave) ?? null;
+  $('dnote').textContent = ok ? 'Salvo neste navegador.' : 'Não consegui salvar: o navegador bloqueou o armazenamento local.';
+}
+
+const guardarFiltros = () => salvarFiltros({ cat: atual, st: fstatus.value });
+
+/* eventos */
+document.addEventListener('click', (e) => {
+  const alvo = e.target as Element;
+  const chip = alvo.closest<HTMLElement>('[data-c]');
+  if (chip) {
+    atual = chip.dataset.c!;
+    guardarFiltros();
+    render();
+    return;
+  }
+  const k = alvo.closest<HTMLElement>('[data-k]');
+  if (k && !det.contains(k)) abrirFicha(k.dataset.k!);
+});
+$('radar').addEventListener('keydown', (e) => {
+  const b = (e.target as Element).closest<HTMLElement>('.blip');
+  if (b && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    abrirFicha(b.dataset.k!);
+  }
+});
+busca.addEventListener('input', renderGrade);
+fstatus.addEventListener('change', () => { guardarFiltros(); renderGrade(); });
+$('dx').addEventListener('click', fecharFicha);
+$('scrim').addEventListener('click', fecharFicha);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && det.classList.contains('open')) fecharFicha(); });
+$('dstatus').addEventListener('change', salvarFicha);
+$<HTMLInputElement>('ddone').addEventListener('change', (e) => {
+  const marcado = (e.target as HTMLInputElement).checked;
+  if (marcado && selecionado) {
+    const ds = $<HTMLSelectElement>('dstatus');
+    if (INICIAIS.includes(ds.value)) ds.value = selecionado.categoria === 'pub' ? 'Enviado' : 'Inscrito';
+  }
+  salvarFicha();
+});
+
+/* status no cabeçalho */
+function pill(tipo: '' | 'live' | 'warn', texto: string): void {
+  const p = $('sync');
+  p.className = 'pill ' + tipo;
+  p.querySelector('span')!.textContent = texto;
+}
+
+function renderPerfil(p: Perfil): void {
+  $('crew-title').textContent = p.titulo;
+  $('crew-text').innerHTML = p.resumo.map((t) => `<p>${esc(t)}</p>`).join('');
+  $('crew-links').innerHTML = p.links.map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.rotulo)}</a>`).join('');
+  $('skills').innerHTML = p.competencias.map((c) =>
+    `<div><h3>${esc(c.grupo)}</h3><ul>${c.itens.map((s) => `<li class="${c.destaques.includes(s) ? 'k' : ''}">${esc(s)}</li>`).join('')}</ul></div>`,
+  ).join('');
+  $('tl').innerHTML = p.trajetoria.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+}
+
+async function iniciar(): Promise<void> {
+  fetch(API_PERFIL).then((r) => r.json()).then(renderPerfil).catch(() => { /* perfil é opcional */ });
+  try {
+    const r = await fetch(API);
+    if (!r.ok) throw new Error(String(r.status));
+    dados = (await r.json()) as RespostaApi;
+    cats = dados.categorias;
+    nomeCat = Object.fromEntries(cats.map((c) => [c.chave, c.nome]));
+    const quando = fmtData(parseData(dados.atualizado_em));
+    pill('live', `Planilha de ${quando}`);
+    $('stamp').textContent = `Dados da planilha de ${quando}`;
+    montar();
+  } catch {
+    pill('warn', 'Não consegui carregar os dados');
+    $('grid').innerHTML = '<div class="empty">Não consegui carregar as oportunidades. Recarregue a página.</div>';
+  }
+}
+
+iniciar();
