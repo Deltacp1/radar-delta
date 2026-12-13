@@ -52,3 +52,13 @@
  body.cv-page .cv-item{break-inside:avoid}
  body.cv-page .paper h2{break-after:avoid}
 }
+
+/* celular: folha do currículo com margens menores para ocupar a largura da tela */
+@media(max-width:640px){
+ .paper{padding:20px 14px;font-size:10pt}
+ .paper h1{font-size:17pt}
+ .card.cv-open{padding:10px}
+ .cv-embed .paper{border-radius:6px}
+ body.cv-page header .btn{flex:1 1 auto;justify-content:center}
+ .cv-layout{padding-block:16px 32px;gap:16px}
+}
