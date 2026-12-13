@@ -1,11 +1,11 @@
 {
   "name": "radar-delta-frontend",
   "private": true,
-  "description": "Frontend em TypeScript do Radar Delta, compilado para radar/static/radar/js/app.js",
+  "description": "Frontend em TypeScript do Radar Delta, compilado para radar/static/radar/js/",
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && esbuild src/main.ts --bundle --minify --sourcemap --target=es2020 --format=esm --outfile=../radar/static/radar/js/app.js",
-    "watch": "esbuild src/main.ts --bundle --sourcemap --target=es2020 --format=esm --outfile=../radar/static/radar/js/app.js --watch",
+    "build": "tsc --noEmit && esbuild src/main.ts src/curriculo.ts --bundle --minify --sourcemap --target=es2020 --format=esm --outdir=../radar/static/radar/js",
+    "watch": "esbuild src/main.ts src/curriculo.ts --bundle --sourcemap --target=es2020 --format=esm --outdir=../radar/static/radar/js --watch",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

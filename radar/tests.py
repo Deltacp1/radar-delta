@@ -47,3 +47,38 @@ class ViewsTests(SimpleTestCase):
     def test_api_perfil(self):
         r = self.client.get(reverse("radar:perfil"))
         self.assertEqual(r.json()["titulo"], "Delta, tripulante de dados")
+
+
+class CurriculoTests(SimpleTestCase):
+    def _item(self, cat="est"):
+        return next(i for i in carregar()["itens"] if i["categoria"] == cat)
+
+    def test_lacunas_nao_entram_no_curriculo(self):
+        from .curriculo import adaptar
+        item = self._item()
+        cv = adaptar(item, {"termos": ["python", "estatistica", "cloud"]}, "pt")
+        self.assertIn("Python", cv["chave"])
+        self.assertIn("Estatística", cv["lacunas"])
+        texto = str(cv["experiencias"]) + str(cv["competencias"]) + cv["resumo"]
+        self.assertNotIn("Estatística", texto)
+        self.assertNotIn("Cloud", texto)
+
+    def test_termos_da_vaga_ficam_em_negrito(self):
+        from .curriculo import adaptar
+        cv = adaptar(self._item(), {"termos": ["etl"]}, "pt")
+        self.assertIn("<strong>ETL</strong>", cv["experiencias"][0]["itens"][0])
+
+    def test_pagina_do_curriculo(self):
+        item = self._item()
+        r = self.client.get(reverse("radar:curriculo", args=[item["chave"]]))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Rafael Hernanni")
+        self.assertContains(r, "Experiência")
+
+    def test_vaga_no_exterior_sai_em_ingles(self):
+        r = self.client.get(reverse("radar:curriculo", args=[self._item("ext")["chave"]]))
+        self.assertContains(r, "Experience")
+
+    def test_publicacao_nao_tem_curriculo(self):
+        r = self.client.get(reverse("radar:curriculo", args=[self._item("pub")["chave"]]))
+        self.assertEqual(r.status_code, 404)

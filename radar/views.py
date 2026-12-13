@@ -1,7 +1,9 @@
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_GET
 
+from .curriculo import adaptar, idioma_padrao
+from .palavras import ler_palavras
 from .perfil import PERFIL
 from .services import carregar
 
@@ -19,3 +21,20 @@ def oportunidades(request):
 @require_GET
 def perfil(request):
     return JsonResponse(PERFIL, json_dumps_params={"ensure_ascii": False})
+
+
+@require_GET
+def curriculo(request, chave):
+    item = next((i for i in carregar()["itens"] if i["chave"] == chave), None)
+    if item is None or item["categoria"] == "pub":
+        raise Http404("Oportunidade não encontrada")
+    lang = request.GET.get("lang")
+    if lang not in ("pt", "en"):
+        lang = idioma_padrao(item)
+    extracao = ler_palavras().get(chave)
+    return render(request, "radar/curriculo.html", {
+        "item": item,
+        "cv": adaptar(item, extracao, lang),
+        "extracao": extracao,
+        "outro_lang": "en" if lang == "pt" else "pt",
+    })

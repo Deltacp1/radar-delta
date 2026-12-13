@@ -1,0 +1,2 @@
+var a="radar-delta:contatos";function r(){try{return JSON.parse(localStorage.getItem(a)??"{}")}catch{return{}}}function n(t){document.querySelectorAll("[data-mostra]").forEach(e=>{e.textContent=(t[e.dataset.mostra]??"").trim()})}var o=r();document.querySelectorAll("input[data-campo]").forEach(t=>{let e=t.dataset.campo;t.value=o[e]??"",t.addEventListener("input",()=>{o[e]=t.value;try{localStorage.setItem(a,JSON.stringify(o))}catch{}n(o)})});n(o);document.getElementById("imprimir")?.addEventListener("click",()=>window.print());
+//# sourceMappingURL=curriculo.js.map

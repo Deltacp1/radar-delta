@@ -6,6 +6,8 @@ import { $, cor, diasAte, esc, fmtData, parseData, rotuloDias } from './util';
 const script = document.getElementById('app-script') as HTMLScriptElement;
 const API = script.dataset.api ?? '/api/oportunidades/';
 const API_PERFIL = script.dataset.perfil ?? '/api/perfil/';
+const URL_CURRICULO = script.dataset.curriculo ?? '/curriculo/CHAVE/';
+const urlCurriculo = (chave: string) => URL_CURRICULO.replace('CHAVE', encodeURIComponent(chave));
 
 const INSCRITOS = ['Inscrito', 'Em processo', 'Enviado', 'Aprovado', 'Aceito'];
 const INICIAIS = ['Nova', 'Interessado', 'Aguardando edital', 'Edital aberto', 'Aguardando chamada', 'Aberta'];
@@ -108,12 +110,14 @@ function renderGrade(): void {
     const prazo = i.dias !== null
       ? `<span class="tag ${quente ? 'hot' : ''}">${esc(rotuloDias(i.dias))}</span>`
       : i.prazo_texto ? `<span class="tag">${esc(i.prazo_texto.length > 34 ? i.prazo_texto.slice(0, 32) + '…' : i.prazo_texto)}</span>` : '';
-    return `<button class="card" type="button" data-k="${esc(i.chave)}" style="--c:${cor(i.categoria)}">
+    const cv = i.categoria !== 'pub'
+      ? `<a class="cv-link" href="${esc(urlCurriculo(i.chave))}">Currículo para esta vaga →</a>` : '';
+    return `<article class="card" data-k="${esc(i.chave)}" style="--c:${cor(i.categoria)}">
       <div class="top"><span class="cat"><i></i>${esc(nome)}</span><span>${esc(i.tipo !== nome ? i.tipo : '')}</span></div>
-      <h3>${esc(i.titulo)}</h3><div class="org">${esc(i.organizacao)}</div>${i.por_que ? `<p class="why">${esc(i.por_que)}</p>` : ''}
+      <h3><button type="button" class="card-open" data-k="${esc(i.chave)}">${esc(i.titulo)}</button></h3><div class="org">${esc(i.organizacao)}</div>${i.por_que ? `<p class="why">${esc(i.por_que)}</p>` : ''}
       <div class="meta">${prazo}
       ${i.aderencia ? `<span class="tag ${i.aderencia === 'Alta' ? 'alta' : ''}">Aderência ${esc(i.aderencia.toLowerCase())}</span>` : ''}
-      <span class="tag st">${esc(i.status)}${i.feito ? ' ✓' : ''}</span></div></button>`;
+      <span class="tag st">${esc(i.status)}${i.feito ? ' ✓' : ''}</span></div>${cv}</article>`;
   }).join('');
 }
 
@@ -137,6 +141,10 @@ function abrirFicha(chave: string): void {
   $('dnote').textContent = it.marcada
     ? 'Marcação salva neste navegador.'
     : 'Suas marcações ficam salvas neste navegador.';
+
+  const cv = $<HTMLAnchorElement>('dcv');
+  cv.hidden = it.categoria === 'pub';
+  cv.href = urlCurriculo(it.chave);
 
   const go = $<HTMLAnchorElement>('dgo');
   go.hidden = !it.link;
@@ -176,6 +184,7 @@ document.addEventListener('click', (e) => {
     render();
     return;
   }
+  if (alvo.closest('a')) return; // links (como o do currículo) seguem normalmente
   const k = alvo.closest<HTMLElement>('[data-k]');
   if (k && !det.contains(k)) abrirFicha(k.dataset.k!);
 });

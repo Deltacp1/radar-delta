@@ -1,0 +1,271 @@
+{
+ "est-c312f35f7b": {
+  "titulo": "Estágio em Dados — Coordenação de Análise Antitruste 9",
+  "link": "https://www.gov.br/cade/pt-br/assuntos/vagas-de-estagio-e-consultoria",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "estatistica",
+   "python",
+   "sql",
+   "ml",
+   "ingles",
+   "econometria"
+  ],
+  "manuais": []
+ },
+ "est-14e1e39e65": {
+  "titulo": "Programa de Estágio Vivo 2027 — Trilha Summer (8 semanas)",
+  "link": "https://vivo.gupy.io/jobs/12889391",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "lideranca",
+   "scrum",
+   "trabalho_equipe"
+  ],
+  "manuais": []
+ },
+ "est-002139a93a": {
+  "titulo": "Programa de Estágio Grupo Boticário 2027 — área de Tecnologia",
+  "link": "https://estagioboticario.eb.99jobs.com/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "comunicacao",
+   "ciencia_dados",
+   "estatistica",
+   "dev_software",
+   "analise_dados",
+   "ia",
+   "automacao",
+   "lideranca",
+   "cloud",
+   "figma"
+  ],
+  "manuais": []
+ },
+ "est-c2861ae553": {
+  "titulo": "Programa de Estágio ENGIE e TAG 2027 — Engenharia, Operação e Manutenção",
+  "link": "https://estagioengietag.eureca.me/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "comunicacao",
+   "automacao",
+   "dev_software",
+   "trabalho_equipe",
+   "ciencia_dados",
+   "gestao_projetos",
+   "estatistica",
+   "bi",
+   "html_css",
+   "lideranca",
+   "analise_dados",
+   "python",
+   "sql",
+   "powerbi",
+   "ia",
+   "ensino",
+   "ingles"
+  ],
+  "manuais": []
+ },
+ "est-d45dc79134": {
+  "titulo": "Programa de Estágio Superior Grupo Equatorial 2027",
+  "link": "https://estagioequatorial.eureca.me/",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [],
+  "manuais": []
+ },
+ "est-b9c763c68b": {
+  "titulo": "Programa de Estágio Mondelēz 2027 — Serviços Digitais",
+  "link": "https://estagio.eureca.me/mdlz/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "trabalho_equipe",
+   "dashboards",
+   "lideranca",
+   "comunicacao"
+  ],
+  "manuais": []
+ },
+ "est-6600d2f7c0": {
+  "titulo": "Programa de Estágio Eneva 2027",
+  "link": "https://eneva.compleo.com.br/Visualizar/222677",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [],
+  "manuais": [
+   "analise_dados"
+  ]
+ },
+ "est-b491ded918": {
+  "titulo": "Estágio Short Job em Automation — Development (1º semestre de 2027)",
+  "link": "https://carreiras.btgpactual.com/vagas/ops-automation/estagio-short-job-automation-development-1-semestre-de-2027/6188507004",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "automacao",
+   "python"
+  ],
+  "manuais": [
+   "dev_software"
+  ]
+ },
+ "est-cc1a6ffbf9": {
+  "titulo": "Programa de Estágio Cinpal 2027 — Tecnologia da Informação",
+  "link": "https://vagas.academiadouniversitario.com.br/programas/programa-de-estagio-cinpal-2027",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "bi",
+   "dashboards",
+   "ia",
+   "lideranca"
+  ],
+  "manuais": []
+ },
+ "ext-d91dcb5f4a": {
+  "titulo": "CERN openlab Summer Student Programme 2027",
+  "link": "https://careers.cern/?p=14772",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "fisica",
+   "pesquisa",
+   "trabalho_equipe",
+   "ingles",
+   "analise_dados",
+   "ciencia_dados",
+   "ia",
+   "comunicacao"
+  ],
+  "manuais": [
+   "ml",
+   "python"
+  ]
+ },
+ "ext-51ee247280": {
+  "titulo": "CERN Summer Student Programme 2027",
+  "link": "https://careers.cern/summer",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "fisica",
+   "pesquisa",
+   "analise_dados",
+   "ciencia_dados",
+   "ia",
+   "comunicacao",
+   "ingles"
+  ],
+  "manuais": []
+ },
+ "ext-827254df9c": {
+  "titulo": "Student Summer Research Fellowship 2027 (Computer Science)",
+  "link": "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "pesquisa",
+   "ingles",
+   "ciencia_dados",
+   "comunicacao",
+   "fisica"
+  ],
+  "manuais": [
+   "ml",
+   "visao"
+  ]
+ },
+ "ext-c4c6386083": {
+  "titulo": "Visiting Student Research Program (VSRP)",
+  "link": "https://admissions.kaust.edu.sa/research-program.html",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [
+   "ml",
+   "visao",
+   "pesquisa"
+  ],
+  "manuais": []
+ },
+ "mes-bedc577288": {
+  "titulo": "PPGCC — Ciência da Computação",
+  "link": null,
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [],
+  "manuais": [
+   "pesquisa",
+   "ml",
+   "visao",
+   "ciencia_dados",
+   "python",
+   "ingles"
+  ]
+ },
+ "mes-5b19a935fd": {
+  "titulo": "Pós-graduação em Ciência da Computação (IC)",
+  "link": null,
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [],
+  "manuais": [
+   "pesquisa",
+   "ml",
+   "visao",
+   "ciencia_dados",
+   "python",
+   "ingles"
+  ]
+ },
+ "mes-79343ffe16": {
+  "titulo": "PPGI — Informática",
+  "link": null,
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [],
+  "manuais": [
+   "pesquisa",
+   "ml",
+   "visao",
+   "ciencia_dados",
+   "python",
+   "ingles"
+  ]
+ },
+ "mes-ee5abc3e9f": {
+  "titulo": "PPGCC — Ciência da Computação",
+  "link": null,
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [],
+  "manuais": [
+   "pesquisa",
+   "ml",
+   "visao",
+   "ciencia_dados",
+   "python",
+   "ingles"
+  ]
+ },
+ "mes-4636646dea": {
+  "titulo": "PPgSC — Sistemas e Computação",
+  "link": null,
+  "fonte": "planilha",
+  "extraido_em": "2026-12-12",
+  "termos": [],
+  "manuais": [
+   "pesquisa",
+   "ml",
+   "visao",
+   "ciencia_dados",
+   "python",
+   "ingles"
+  ]
+ }
+}

@@ -7,4 +7,5 @@ urlpatterns = [
     path("", views.index, name="index"),
     path("api/oportunidades/", views.oportunidades, name="oportunidades"),
     path("api/perfil/", views.perfil, name="perfil"),
+    path("curriculo/<str:chave>/", views.curriculo, name="curriculo"),
 ]

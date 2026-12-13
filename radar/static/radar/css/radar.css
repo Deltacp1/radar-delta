@@ -71,7 +71,12 @@ main .wrap{padding-block:24px 40px}
 .card .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);align-items:center}
 .card .cat{display:inline-flex;align-items:center;gap:6px}
 .card .cat i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(11,20,51,.28)}
+.card{cursor:pointer}
 .card h3{font-size:18px;line-height:1.2}
+.card-open{all:unset;cursor:pointer}
+.card-open:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.cv-link{align-self:flex-start;margin-top:4px;font-size:14px;font-weight:600;color:var(--yel);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg2)}
+.cv-link:hover{border-color:var(--yel)}
 .card .org{color:var(--mute);font-size:14px;margin-top:-4px}
 .card .why{font-size:14px;color:#CDD4F0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
 .card .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
@@ -115,3 +120,4 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
 .ctl input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
 .note{font-size:13px;color:var(--dim);margin:6px 0 0}
 .go{margin-top:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}

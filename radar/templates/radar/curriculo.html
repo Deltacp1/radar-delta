@@ -1,0 +1,115 @@
+{% load static %}<!DOCTYPE html>
+<html lang="{% if cv.lang == 'en' %}en{% else %}pt-BR{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ cv.nome }} — {% if cv.lang == 'en' %}Résumé{% else %}Currículo{% endif %} · {{ item.organizacao }}</title>
+<link rel="icon" href="{% static 'radar/img/favicon.svg' %}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'radar/css/radar.css' %}">
+<link rel="stylesheet" href="{% static 'radar/css/curriculo.css' %}">
+</head>
+<body class="cv-page">
+<header class="band no-print">
+ <div class="wrap">
+  <div class="brand">
+   <img src="{% static 'radar/img/favicon.svg' %}" width="34" height="34" alt="">
+   <h1>Currículo para esta vaga</h1>
+  </div>
+  <a class="btn" href="{% url 'radar:index' %}">Voltar ao radar</a>
+  <a class="btn" href="?lang={{ outro_lang }}">{% if outro_lang == 'en' %}Versão em inglês{% else %}Versão em português{% endif %}</a>
+  <button class="btn main" type="button" id="imprimir">Baixar PDF</button>
+ </div>
+</header>
+
+<div class="cv-layout band">
+ <aside class="cv-side no-print">
+  <section class="cv-box">
+   <h2>{{ item.titulo }}</h2>
+   <p class="cv-org">{{ item.organizacao }}</p>
+   {% if extracao %}
+    <p class="cv-fonte">Palavras-chave tiradas {% if extracao.fonte == 'pagina' %}da <a href="{{ item.link }}" target="_blank" rel="noopener">página da vaga</a>{% else %}do texto da planilha (a página da vaga não abriu ou não tinha texto){% endif %} em {{ extracao.extraido_em }}.</p>
+   {% else %}
+    <p class="cv-fonte">Ainda não extraí as palavras-chave desta vaga. O currículo abaixo é o base.</p>
+   {% endif %}
+  </section>
+
+  <section class="cv-box">
+   <h3>Da vaga e no seu currículo</h3>
+   {% if cv.chave %}<ul class="cv-tags">{% for t in cv.chave %}<li class="ok">{{ t }}</li>{% endfor %}</ul>
+   {% else %}<p class="cv-fonte">Nenhuma palavra-chave da vaga bateu com o currículo.</p>{% endif %}
+   <p class="cv-fonte">Essas palavras sobem para o resumo e para o topo das competências, e ficam em negrito nas experiências.</p>
+  </section>
+
+  {% if cv.lacunas %}
+  <section class="cv-box">
+   <h3>A vaga pede e você ainda não tem</h3>
+   <ul class="cv-tags">{% for t in cv.lacunas %}<li class="gap">{{ t }}</li>{% endfor %}</ul>
+   <p class="cv-fonte">Não entram no currículo, porque ele só usa o que você já fez. Vale citar na carta ou estudar antes da entrevista.</p>
+  </section>
+  {% endif %}
+
+  <section class="cv-box">
+   <h3>Seus contatos</h3>
+   <p class="cv-fonte">Ficam só neste navegador e não vão para o GitHub.</p>
+   <label>E-mail<input type="email" data-campo="email" autocomplete="email"></label>
+   <label>Telefone<input type="tel" data-campo="telefone" autocomplete="tel"></label>
+   <label>Cidade<input type="text" data-campo="cidade" autocomplete="address-level2"></label>
+  </section>
+ </aside>
+
+ <article class="paper" id="cv">
+  <header class="cv-head">
+   <h1>{{ cv.nome }}</h1>
+   <p class="cv-role">{{ cv.titulo }}</p>
+   <p class="cv-contact">
+    <span data-mostra="cidade"></span><span data-mostra="email"></span><span data-mostra="telefone"></span>{% for rotulo, url, curto in cv.links %}<a href="{{ url }}">{{ curto }}</a>{% endfor %}
+   </p>
+  </header>
+
+  <section><h2>{{ cv.r.resumo }}</h2><p>{{ cv.resumo }}</p></section>
+
+  {% if cv.chave %}
+  <section><h2>{{ cv.r.chave }}</h2><p class="cv-key">{{ cv.chave|join:" · " }}</p></section>
+  {% endif %}
+
+  <section>
+   <h2>{{ cv.r.formacao }}</h2>
+   {% for f in cv.formacao %}
+   <div class="cv-item"><div class="cv-line"><strong>{{ f.curso }}</strong><span>{{ f.periodo }}</span></div><div class="cv-sub">{{ f.lugar }}</div><p>{{ f.detalhe }}</p></div>
+   {% endfor %}
+  </section>
+
+  <section>
+   <h2>{{ cv.r.experiencia }}</h2>
+   {% for e in cv.experiencias %}
+   <div class="cv-item">
+    <div class="cv-line"><strong>{{ e.cargo }}</strong><span>{{ e.periodo }}</span></div>
+    <div class="cv-sub">{{ e.lugar }}</div>
+    <ul>{% for i in e.itens %}<li>{{ i }}</li>{% endfor %}</ul>
+   </div>
+   {% endfor %}
+  </section>
+
+  <section><h2>{{ cv.r.projetos }}</h2><ul>{% for p in cv.projetos %}<li>{{ p }}</li>{% endfor %}</ul></section>
+
+  <section>
+   <h2>{{ cv.r.competencias }}</h2>
+   {% for g in cv.competencias %}
+   <p class="cv-skill"><strong>{{ g.grupo }}:</strong> {% for s in g.itens %}{% if s.destaque %}<b>{{ s.nome }}</b>{% else %}{{ s.nome }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+   {% endfor %}
+  </section>
+
+  <section class="cv-two">
+   <div><h2>{{ cv.r.certificacoes }}</h2><ul>{% for c in cv.certificacoes %}<li>{{ c }}</li>{% endfor %}</ul></div>
+   <div><h2>{{ cv.r.idiomas }}</h2><ul>{% for i in cv.idiomas %}<li>{{ i }}</li>{% endfor %}</ul></div>
+  </section>
+ </article>
+</div>
+
+<script type="module" src="{% static 'radar/js/curriculo.js' %}"></script>
+</body>
+</html>

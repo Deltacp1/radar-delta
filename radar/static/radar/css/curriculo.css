@@ -1,0 +1,48 @@
+/* Página do currículo adaptado: painel escuro do radar ao lado e a folha branca, pronta para PDF. */
+.cv-layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;padding-block:24px 48px;align-items:start}
+@media(max-width:900px){.cv-layout{grid-template-columns:minmax(0,1fr)}}
+.cv-side{display:grid;gap:14px;position:sticky;top:76px}
+@media(max-width:900px){.cv-side{position:static}}
+.cv-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.cv-box h2{font-size:20px;line-height:1.2}
+.cv-box h3{font-size:15px;margin-bottom:10px}
+.cv-org{color:var(--mute);margin:6px 0 0}
+.cv-fonte{font-size:13px;color:var(--dim);margin:10px 0 0}
+.cv-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cv-tags li{font-size:13px;border-radius:99px;padding:3px 10px;border:1px solid var(--line)}
+.cv-tags li.ok{background:var(--yel);color:#07080D;border-color:var(--yel);font-weight:600}
+.cv-tags li.gap{color:var(--mute);border-style:dashed}
+.cv-box label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-top:10px}
+.cv-box input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:6px 10px;font-size:15px}
+
+.paper{background:#fff;color:#1a1d29;border-radius:6px;padding:44px 48px;box-shadow:0 10px 30px rgba(0,0,0,.4);font:14px/1.5 Inter,Arial,sans-serif;max-width:860px;width:100%;justify-self:center}
+.paper h1{font-family:"Chakra Petch",Inter,sans-serif;font-size:32px;color:#0B1640;margin:0}
+.paper h2{font-family:"Chakra Petch",Inter,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#5B32D6;border-bottom:1.5px solid #E2DAFF;padding-bottom:3px;margin:20px 0 8px}
+.paper p{margin:0 0 6px}
+.paper ul{margin:4px 0 0;padding-left:18px}
+.paper li{margin:2px 0}
+.paper a{color:#3b2a8f;text-decoration:none}
+.paper strong{color:#0B1640}
+.cv-role{font-size:16px;color:#3a4060;margin:2px 0 6px!important}
+.cv-contact{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#3a4060}
+.cv-contact span:empty{display:none}
+.cv-item{margin-bottom:10px}
+.cv-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cv-line span{color:#5a6080;font-size:13px;white-space:nowrap}
+.cv-sub{color:#3a4060;font-size:13.5px}
+.cv-key{font-weight:600;color:#0B1640}
+.cv-skill b{color:#0B1640}
+.cv-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:600px){.paper{padding:28px 22px}.cv-two{grid-template-columns:1fr}}
+
+@media print{
+ @page{size:A4;margin:14mm}
+ body.cv-page{background:#fff}
+ .no-print{display:none!important}
+ .cv-layout{display:block;padding:0;max-width:none}
+ .paper{box-shadow:none;border-radius:0;padding:0;max-width:none;font-size:11pt}
+ .paper section{break-inside:avoid-page}
+ .cv-item{break-inside:avoid}
+}
+/* o cabeçalho do currículo não herda a barra fixa do site */
+.paper header.cv-head{position:static;background:none;backdrop-filter:none;border:0;padding:0;margin-bottom:4px}

@@ -13,6 +13,7 @@ Backend em **Django**, frontend em **TypeScript** (sem framework).
 - Ficha de detalhe com o motivo da aderência ao perfil, todos os campos da planilha e link oficial
 - Marcação de status e "já me inscrevi", salva no navegador
 - Seção de perfil com competências e trajetória
+- **Currículo adaptado para cada vaga**, em português ou inglês, pronto para salvar em PDF
 
 ## Arquitetura
 
@@ -23,8 +24,10 @@ radar-delta/
 ├── radar_delta/              # projeto Django (settings, urls, wsgi)
 ├── radar/                    # app principal
 │   ├── data/planilha.json    # exportação da planilha de oportunidades (fonte dos dados)
+│   ├── data/palavras_chave.json  # palavras-chave extraídas das páginas das vagas
 │   ├── services.py           # lê a planilha e normaliza cada aba num formato único
 │   ├── perfil.py             # dados da seção de perfil
+│   ├── curriculo.py          # currículo base e adaptação por vaga
 │   ├── views.py              # página + API JSON
 │   ├── management/commands/importar_planilha.py
 │   ├── templates/radar/index.html
@@ -34,6 +37,7 @@ radar-delta/
     ├── src/main.ts           # estado, filtros, cards, ficha de detalhe
     ├── src/radar.ts          # desenho do radar em SVG
     ├── src/marcacoes.ts      # marcações no localStorage
+    ├── src/curriculo.ts      # contatos e PDF da página de currículo
     └── src/types.ts, util.ts
 ```
 
@@ -44,6 +48,7 @@ radar-delta/
 | `/` | a página do radar |
 | `/api/oportunidades/` | todas as oportunidades normalizadas, em JSON |
 | `/api/perfil/` | os dados do perfil, em JSON |
+| `/curriculo/<chave>/` | currículo adaptado para a vaga (`?lang=pt` ou `?lang=en`) |
 
 ### De onde vêm os dados
 
@@ -57,6 +62,24 @@ python manage.py importar_planilha caminho/para/oportunidades.xlsx
 ```
 
 Depois é só fazer commit e push.
+
+### Currículo adaptado
+
+Cada vaga tem um link "Currículo para esta vaga" (`/curriculo/<chave>/`). O currículo parte do currículo base em `radar/curriculo.py` e usa as palavras-chave encontradas na página oficial da vaga:
+
+- as experiências e projetos mais ligados à vaga sobem, e os termos pedidos ficam em negrito;
+- o resumo e as "competências-chave" mostram o que a vaga pede e você já tem, com as palavras da vaga;
+- o que a vaga pede e você ainda não tem aparece só na tela, como lacuna, e nunca entra no currículo;
+- vagas no exterior saem em inglês (dá para trocar o idioma na página);
+- e-mail, telefone e cidade são digitados na página e ficam só no navegador.
+
+As palavras-chave ficam em `radar/data/palavras_chave.json`. Para extrair de novo depois de atualizar a planilha:
+
+```bash
+python manage.py extrair_palavras_chave
+```
+
+Páginas que não abrem caem no texto da própria planilha. Termos extras para uma vaga podem ir na lista `manuais` desse arquivo.
 
 ### Marcações
 
@@ -84,7 +107,7 @@ npm run watch     # recompila a cada mudança
 npm run build     # checa os tipos e gera o bundle minificado
 ```
 
-O bundle (`radar/static/radar/js/app.js`) fica versionado, então rodar o site não precisa de Node.
+O bundle (`radar/static/radar/js/`) fica versionado, então rodar o site não precisa de Node.
 
 Testes:
 
