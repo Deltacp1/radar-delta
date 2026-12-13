@@ -9,10 +9,12 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 DATA_FILE = Path(__file__).resolve().parent / "data" / "planilha.json"
 
@@ -202,7 +204,59 @@ def normalizar(planilha: dict) -> list[dict]:
                 linha=i + 2,  # linha 1 é o cabeçalho na planilha
             )
             itens.append(item)
-    return itens
+    return deduplicar(itens)
+
+
+STATUS_INICIAIS = {"Nova", "Aguardando edital", "Aguardando chamada", "Aberta", "Edital aberto"}
+
+
+def _sem_acento(t: str) -> str:
+    return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+
+
+def link_normalizado(link: str | None) -> str | None:
+    """Mesmo endereço com ou sem www, barra final, parâmetros (?utm=...) ou âncora."""
+    if not link:
+        return None
+    u = urlsplit(link.strip().lower())
+    host = u.netloc.removeprefix("www.")
+    caminho = u.path.rstrip("/")
+    return f"{host}{caminho}" if host else None
+
+
+def titulo_normalizado(titulo: str, org: str) -> str:
+    """Título e organização sem acento, pontuação, travessões e espaços repetidos."""
+    def limpa(t):
+        return " ".join(re.sub(r"[^a-z0-9]+", " ", _sem_acento(t)).split())
+    return f"{limpa(titulo)}|{limpa(org.split('(')[0])}"
+
+
+def deduplicar(itens: list[dict]) -> list[dict]:
+    """Junta linhas repetidas da mesma categoria (mesmo link ou mesmo título e organização).
+
+    Fica a linha que o Delta já marcou (status diferente do inicial ou inscrição
+    feita); se nenhuma foi marcada, fica a primeira.
+    """
+    vistos: dict[tuple, int] = {}
+    saida: list[dict] = []
+    for item in itens:
+        chaves = [("t", item["categoria"], titulo_normalizado(item["titulo"], item["organizacao"]))]
+        ln = link_normalizado(item.get("link"))
+        if ln:
+            chaves.append(("l", item["categoria"], ln))
+        pos = next((vistos[c] for c in chaves if c in vistos), None)
+        if pos is None:
+            for c in chaves:
+                vistos[c] = len(saida)
+            saida.append(item)
+            continue
+        anterior = saida[pos]
+        marcado = lambda x: x["feito"] or x["status"] not in STATUS_INICIAIS  # noqa: E731
+        if marcado(item) and not marcado(anterior):
+            saida[pos] = item
+        for c in chaves:
+            vistos[c] = pos
+    return saida
 
 
 @lru_cache(maxsize=1)

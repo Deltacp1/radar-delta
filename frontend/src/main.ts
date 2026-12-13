@@ -277,9 +277,9 @@ async function iniciar(): Promise<void> {
     cats = dados.categorias;
     nomeCat = Object.fromEntries(cats.map((c) => [c.chave, c.nome]));
     const quando = fmtData(parseData(dados.atualizado_em));
-    // aviso visível quando a cópia da planilha passou de uma semana sem atualização
+    // aviso visível quando a cópia da planilha passou de 2 dias sem atualização (a rotina é diária)
     const idade = diasAte(parseData(dados.atualizado_em));
-    if (idade !== null && idade < -8) pill('warn', `Planilha de ${quando}: desatualizada`);
+    if (idade !== null && idade < -2) pill('warn', `Planilha de ${quando}: desatualizada`);
     else pill('live', `Planilha de ${quando}`);
     $('stamp').textContent = `Dados da planilha de ${quando}`;
     montar();

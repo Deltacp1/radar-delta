@@ -54,7 +54,16 @@ radar-delta/
 
 A planilha original tem uma aba por categoria, cada uma com colunas próprias. Ela fica exportada em `radar/data/planilha.json`, e `radar/services.py` transforma as linhas de todas as abas num formato único que a API entrega. Assim o site funciona em qualquer lugar sem depender de credenciais nem de serviço externo.
 
-Para atualizar, exporte a planilha em `.xlsx` e rode:
+Uma rotina diária (8h, horário da Bahia) lê as abas da planilha pelo conector Claude Docs, salva cada leitura em uma pasta e roda:
+
+```bash
+python manage.py importar_claude_docs pasta_com_as_leituras/
+python manage.py extrair_palavras_chave
+```
+
+O topo do site avisa quando a cópia da planilha passa de 2 dias sem atualização.
+
+Também dá para atualizar a partir de um `.xlsx` exportado:
 
 ```bash
 pip install openpyxl

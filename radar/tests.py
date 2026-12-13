@@ -23,6 +23,21 @@ class NormalizacaoTests(SimpleTestCase):
         self.assertEqual(it["prazo_texto"], "Fluxo contínuo")
         self.assertIsNone(it["link"], "só links https são aceitos")
 
+    def test_repetidas_viram_uma_so(self):
+        base = ["id", None, "Estágio", "Programa de Estágio X 2027", "Empresa Y", "", "", "", "", "2027-01-10", "",
+                "https://www.empresa.com/estagio/", "", "Nova", False]
+        mesmo_link = list(base); mesmo_link[3] = "Programa de Estagio X — 2027 (atualizado)"; mesmo_link[11] = "https://empresa.com/estagio?utm_source=x"
+        mesmo_titulo = list(base); mesmo_titulo[3] = "Programa de estágio X 2027"; mesmo_titulo[11] = "https://outro.com/vaga"
+        mesmo_titulo[13] = "Inscrito"
+        itens = normalizar({"abas": {"Estágios": [base, mesmo_link, mesmo_titulo]}})
+        self.assertEqual(len(itens), 1)
+        self.assertEqual(itens[0]["status"], "Inscrito", "fica a linha que o Delta marcou")
+
+    def test_dados_reais_sem_perder_itens_distintos(self):
+        titulos = [i["titulo"] for i in carregar()["itens"]]
+        self.assertEqual(sum("Vivo" in t for t in titulos), 3)
+        self.assertEqual(sum(t.startswith("CERN") for t in titulos), 2)
+
     def test_linhas_vazias_sao_ignoradas(self):
         self.assertEqual(normalizar({"abas": {"Estágios": [[], [None, ""]]}}), [])
 
