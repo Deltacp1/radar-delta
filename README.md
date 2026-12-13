@@ -65,7 +65,7 @@ Depois é só fazer commit e push.
 
 ### Currículo adaptado
 
-Cada vaga tem um link "Currículo para esta vaga" (`/curriculo/<chave>/`). O currículo parte do currículo base em `radar/curriculo.py` e usa as palavras-chave encontradas na página oficial da vaga:
+O card de cada vaga tem o botão "Ver currículo para esta vaga", que abre o currículo ali mesmo, com o botão de baixar em PDF (também existe a página própria em `/curriculo/<chave>/`). O currículo segue o formato ATS: uma coluna, fonte padrão, títulos de seção em texto, sem tabelas nem ícones, cabendo em uma página A4. Ele parte do currículo base em `radar/curriculo.py` e usa as palavras-chave encontradas na página oficial da vaga:
 
 - as experiências e projetos mais ligados à vaga sobem, e os termos pedidos ficam em negrito;
 - o resumo e as "competências-chave" mostram o que a vaga pede e você já tem, com as palavras da vaga;

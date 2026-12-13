@@ -32,9 +32,11 @@ def curriculo(request, chave):
     if lang not in ("pt", "en"):
         lang = idioma_padrao(item)
     extracao = ler_palavras().get(chave)
+    contexto = {"item": item, "cv": adaptar(item, extracao, lang), "extracao": extracao}
+    if request.GET.get("parte") == "bloco":  # versão que aparece dentro do card da vaga
+        return render(request, "radar/_bloco.html", contexto)
     return render(request, "radar/curriculo.html", {
-        "item": item,
-        "cv": adaptar(item, extracao, lang),
-        "extracao": extracao,
+        **contexto,
         "outro_lang": "en" if lang == "pt" else "pt",
+        "imprimir": request.GET.get("imprimir") == "1",
     })

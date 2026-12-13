@@ -205,8 +205,8 @@ BASE = {
     "competencias": [
         (_pe("Dados", "Data"), ["python", "pandas", "sql", "postgresql", "mysql", "powerbi", "excel", "etl", "ml", "dashboards", "visao", "jupyter"]),
         (_pe("Desenvolvimento", "Development"), ["javascript", "typescript", "react", "react_native", "node", "nextjs", "laravel", "flutter", "html_css", "cpp"]),
-        (_pe("Organização", "Tools and methods"), ["git", "scrum", "notion", "trello"]),
-        (_pe("Pessoas", "Soft skills"), ["lideranca", "gestao_projetos", "comunicacao", "trabalho_equipe"]),
+        (_pe("Ferramentas e métodos", "Tools and methods"), ["git", "scrum", "notion", "trello"]),
+        (_pe("Comportamentais", "Soft skills"), ["lideranca", "gestao_projetos", "comunicacao", "trabalho_equipe"]),
     ],
     "certificacoes": [
         _pe("Intensivão de Dados (2026)", "Data Intensive Course (2026)"),
@@ -222,16 +222,17 @@ BASE = {
     ],
 }
 
+# Títulos de seção no padrão que os sistemas ATS reconhecem.
 ROTULOS = {
     "pt": {
-        "resumo": "Resumo", "formacao": "Formação", "experiencia": "Experiência", "projetos": "Projetos e destaques",
-        "competencias": "Competências", "chave": "Competências-chave para esta vaga", "certificacoes": "Certificações",
-        "idiomas": "Idiomas",
+        "resumo": "Resumo Profissional", "chave": "Principais Competências", "experiencia": "Experiência Profissional",
+        "formacao": "Formação Acadêmica", "projetos": "Projetos", "competencias": "Habilidades Técnicas",
+        "certificacoes": "Certificações", "idiomas": "Idiomas",
     },
     "en": {
-        "resumo": "Summary", "formacao": "Education", "experiencia": "Experience", "projetos": "Projects and highlights",
-        "competencias": "Skills", "chave": "Key skills for this role", "certificacoes": "Certifications",
-        "idiomas": "Languages",
+        "resumo": "Professional Summary", "chave": "Core Competencies", "experiencia": "Professional Experience",
+        "formacao": "Education", "projetos": "Projects", "competencias": "Technical Skills",
+        "certificacoes": "Certifications", "idiomas": "Languages",
     },
 }
 

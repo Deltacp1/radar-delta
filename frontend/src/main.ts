@@ -1,3 +1,4 @@
+import { lerContatos, mostrarContatos } from './contatos';
 import { desenharRadar } from './radar';
 import { lerFiltros, lerMarcacoes, salvarFiltros, salvarMarcacao } from './marcacoes';
 import type { Categoria, CatKey, Item, Perfil, RespostaApi } from './types';
@@ -111,7 +112,7 @@ function renderGrade(): void {
       ? `<span class="tag ${quente ? 'hot' : ''}">${esc(rotuloDias(i.dias))}</span>`
       : i.prazo_texto ? `<span class="tag">${esc(i.prazo_texto.length > 34 ? i.prazo_texto.slice(0, 32) + '…' : i.prazo_texto)}</span>` : '';
     const cv = i.categoria !== 'pub'
-      ? `<a class="cv-link" href="${esc(urlCurriculo(i.chave))}">Currículo para esta vaga →</a>` : '';
+      ? `<button type="button" class="cv-link" data-cv="${esc(i.chave)}" aria-expanded="false">Ver currículo para esta vaga</button>` : '';
     return `<article class="card" data-k="${esc(i.chave)}" style="--c:${cor(i.categoria)}">
       <div class="top"><span class="cat"><i></i>${esc(nome)}</span><span>${esc(i.tipo !== nome ? i.tipo : '')}</span></div>
       <h3><button type="button" class="card-open" data-k="${esc(i.chave)}">${esc(i.titulo)}</button></h3><div class="org">${esc(i.organizacao)}</div>${i.por_que ? `<p class="why">${esc(i.por_que)}</p>` : ''}
@@ -172,6 +173,41 @@ function salvarFicha(): void {
   $('dnote').textContent = ok ? 'Salvo neste navegador.' : 'Não consegui salvar: o navegador bloqueou o armazenamento local.';
 }
 
+/* currículo dentro do card */
+async function alternarCurriculo(btn: HTMLButtonElement): Promise<void> {
+  const card = btn.closest<HTMLElement>('.card')!;
+  const aberto = card.querySelector('.cv-embed');
+  if (aberto) {
+    aberto.remove();
+    card.classList.remove('cv-open');
+    btn.textContent = 'Ver currículo para esta vaga';
+    btn.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  const url = urlCurriculo(btn.dataset.cv!);
+  btn.textContent = 'Montando o currículo…';
+  try {
+    const r = await fetch(`${url}?parte=bloco`);
+    if (!r.ok) throw new Error(String(r.status));
+    const html = await r.text();
+    const semContato = !Object.values(lerContatos()).some((v) => v && v.trim());
+    const div = document.createElement('div');
+    div.className = 'cv-embed';
+    div.innerHTML = `<div class="cv-acts">
+        <a class="btn main" href="${esc(url)}?imprimir=1" target="_blank" rel="noopener">Baixar PDF</a>
+        <a class="btn" href="${esc(url)}">${semContato ? 'Adicionar e-mail e telefone' : 'Abrir em página inteira'}</a>
+      </div>${html}`;
+    card.appendChild(div);
+    mostrarContatos(div);
+    card.classList.add('cv-open');
+    btn.textContent = 'Fechar currículo';
+    btn.setAttribute('aria-expanded', 'true');
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch {
+    btn.textContent = 'Não consegui montar o currículo. Tente de novo.';
+  }
+}
+
 const guardarFiltros = () => salvarFiltros({ cat: atual, st: fstatus.value });
 
 /* eventos */
@@ -184,7 +220,12 @@ document.addEventListener('click', (e) => {
     render();
     return;
   }
-  if (alvo.closest('a')) return; // links (como o do currículo) seguem normalmente
+  if (alvo.closest('a') || alvo.closest('.cv-embed')) return; // links e o currículo aberto não abrem a ficha
+  const cvBtn = alvo.closest<HTMLButtonElement>('[data-cv]');
+  if (cvBtn) {
+    alternarCurriculo(cvBtn);
+    return;
+  }
   const k = alvo.closest<HTMLElement>('[data-k]');
   if (k && !det.contains(k)) abrirFicha(k.dataset.k!);
 });

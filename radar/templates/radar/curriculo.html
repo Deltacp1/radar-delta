@@ -61,55 +61,9 @@
   </section>
  </aside>
 
- <article class="paper" id="cv">
-  <header class="cv-head">
-   <h1>{{ cv.nome }}</h1>
-   <p class="cv-role">{{ cv.titulo }}</p>
-   <p class="cv-contact">
-    <span data-mostra="cidade"></span><span data-mostra="email"></span><span data-mostra="telefone"></span>{% for rotulo, url, curto in cv.links %}<a href="{{ url }}">{{ curto }}</a>{% endfor %}
-   </p>
-  </header>
-
-  <section><h2>{{ cv.r.resumo }}</h2><p>{{ cv.resumo }}</p></section>
-
-  {% if cv.chave %}
-  <section><h2>{{ cv.r.chave }}</h2><p class="cv-key">{{ cv.chave|join:" · " }}</p></section>
-  {% endif %}
-
-  <section>
-   <h2>{{ cv.r.formacao }}</h2>
-   {% for f in cv.formacao %}
-   <div class="cv-item"><div class="cv-line"><strong>{{ f.curso }}</strong><span>{{ f.periodo }}</span></div><div class="cv-sub">{{ f.lugar }}</div><p>{{ f.detalhe }}</p></div>
-   {% endfor %}
-  </section>
-
-  <section>
-   <h2>{{ cv.r.experiencia }}</h2>
-   {% for e in cv.experiencias %}
-   <div class="cv-item">
-    <div class="cv-line"><strong>{{ e.cargo }}</strong><span>{{ e.periodo }}</span></div>
-    <div class="cv-sub">{{ e.lugar }}</div>
-    <ul>{% for i in e.itens %}<li>{{ i }}</li>{% endfor %}</ul>
-   </div>
-   {% endfor %}
-  </section>
-
-  <section><h2>{{ cv.r.projetos }}</h2><ul>{% for p in cv.projetos %}<li>{{ p }}</li>{% endfor %}</ul></section>
-
-  <section>
-   <h2>{{ cv.r.competencias }}</h2>
-   {% for g in cv.competencias %}
-   <p class="cv-skill"><strong>{{ g.grupo }}:</strong> {% for s in g.itens %}{% if s.destaque %}<b>{{ s.nome }}</b>{% else %}{{ s.nome }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
-   {% endfor %}
-  </section>
-
-  <section class="cv-two">
-   <div><h2>{{ cv.r.certificacoes }}</h2><ul>{% for c in cv.certificacoes %}<li>{{ c }}</li>{% endfor %}</ul></div>
-   <div><h2>{{ cv.r.idiomas }}</h2><ul>{% for i in cv.idiomas %}<li>{{ i }}</li>{% endfor %}</ul></div>
-  </section>
- </article>
+ <div class="cv-main" id="cv">{% include "radar/_folha.html" %}</div>
 </div>
 
-<script type="module" src="{% static 'radar/js/curriculo.js' %}"></script>
+<script type="module" src="{% static 'radar/js/curriculo.js' %}"{% if imprimir %} data-imprimir="1"{% endif %}></script>
 </body>
 </html>

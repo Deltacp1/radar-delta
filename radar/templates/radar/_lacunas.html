@@ -1,0 +1,5 @@
+<div class="cv-gaps no-print">
+ {% if cv.chave %}<p><b>Da vaga e no seu currículo:</b> {{ cv.chave|join:", " }}.</p>{% endif %}
+ {% if cv.lacunas %}<p><b>A vaga pede e você ainda não tem</b> (fica fora do currículo): {{ cv.lacunas|join:", " }}.</p>{% endif %}
+ <p class="cv-fonte">{% if extracao.fonte == 'pagina' %}Palavras-chave tiradas da página da vaga em {{ extracao.extraido_em }}.{% elif extracao %}Palavras-chave tiradas do texto da planilha (a página da vaga não abriu).{% else %}Ainda sem palavras-chave desta vaga: este é o currículo base.{% endif %}</p>
+</div>
