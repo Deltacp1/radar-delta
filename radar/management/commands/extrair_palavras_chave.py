@@ -23,6 +23,8 @@ from radar.palavras import PALAVRAS_FILE, ler_palavras
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
 CATEGORIAS_COM_CURRICULO = {"est", "bol", "ext", "des", "mes"}
+# lista de resultados do Indeed (/q-...): o texto mistura os requisitos de várias vagas
+LISTA_DE_BUSCA = re.compile(r"^https://([a-z]+\.)?indeed\.com/(q-|jobs\b)")
 
 
 def texto_da_pagina(url: str, timeout: int = 20) -> str:
@@ -57,7 +59,7 @@ class Command(BaseCommand):
                 continue
             antigo = atual.get(item["chave"], {})
             fonte, texto = "planilha", ""
-            if item["link"] and not offline:
+            if item["link"] and not offline and not LISTA_DE_BUSCA.match(item["link"]):
                 try:
                     texto = texto_da_pagina(item["link"])
                     fonte = "pagina"

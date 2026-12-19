@@ -17,9 +17,13 @@
  "est-14e1e39e65": {
   "titulo": "Programa de Estágio Vivo 2027 — Trilha Summer (8 semanas)",
   "link": "https://vivo.gupy.io/jobs/12889391",
-  "fonte": "planilha",
+  "fonte": "pagina",
   "extraido_em": "2026-12-18",
-  "termos": [],
+  "termos": [
+   "lideranca",
+   "scrum",
+   "trabalho_equipe"
+  ],
   "manuais": []
  },
  "est-002139a93a": {
@@ -496,6 +500,159 @@
   "fonte": "planilha",
   "extraido_em": "2026-12-18",
   "termos": [],
+  "manuais": []
+ },
+ "est-41b69cd857": {
+  "titulo": "Estágio em Engenharia de IA — Python e agentes de IA",
+  "link": "https://hsnlabs.ai/vagas/estagio-engenharia-ia/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "ia",
+   "automacao",
+   "apis",
+   "python",
+   "sql",
+   "jupyter",
+   "dev_software",
+   "git",
+   "comunicacao",
+   "ingles",
+   "docker"
+  ],
+  "manuais": []
+ },
+ "est-c49175c989": {
+  "titulo": "Estágio em Desenvolvimento Back-end — Python e AI Agents",
+  "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/7r9zt.md",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "python",
+   "ia",
+   "apis",
+   "sql",
+   "postgresql",
+   "docker"
+  ],
+  "manuais": []
+ },
+ "est-c17451b291": {
+  "titulo": "Estágio LAB — Inteligência Artificial e Desenvolvimento Full Stack",
+  "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/7suwd.md",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "ia",
+   "python",
+   "sql",
+   "web",
+   "apis",
+   "git",
+   "lideranca"
+  ],
+  "manuais": []
+ },
+ "est-221b525ec7": {
+  "titulo": "Estágio em Data Science",
+  "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/55fjv.md",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "analise_dados",
+   "ciencia_dados",
+   "python",
+   "sql",
+   "ia"
+  ],
+  "manuais": []
+ },
+ "est-1419cba805": {
+  "titulo": "Estágio Funcional de Sistemas",
+  "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/c2xwf.md",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "sql",
+   "dev_software",
+   "python",
+   "ia",
+   "apis",
+   "gestao_projetos",
+   "comunicacao",
+   "cloud"
+  ],
+  "manuais": []
+ },
+ "est-e265f3ef47": {
+  "titulo": "Estágio em Organização e Análise de Dados Educacionais",
+  "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/e25j7.md",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "analise_dados",
+   "excel",
+   "ciencia_dados",
+   "python",
+   "ia",
+   "web",
+   "bi",
+   "dashboards",
+   "sql",
+   "powerbi",
+   "automacao",
+   "apis",
+   "lideranca",
+   "comunicacao",
+   "trabalho_equipe",
+   "estatistica",
+   "cloud",
+   "java"
+  ],
+  "manuais": []
+ },
+ "est-45f7ff00b4": {
+  "titulo": "Data Scientist (Student Conversion) — estágio",
+  "link": "https://careers.ibm.com/en_US/careers/JobDetail/Data-Scientist-STUDENT-CONVERSION/144913",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "ml",
+   "ciencia_dados",
+   "python",
+   "pandas",
+   "sql"
+  ],
+  "manuais": []
+ },
+ "est-a9a71386a3": {
+  "titulo": "Estagiário(a) — Agentes de IA",
+  "link": "https://br.indeed.com/q-estagio-ti-l-remote-vagas.html",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "ia",
+   "python"
+  ],
+  "manuais": []
+ },
+ "est-f3a95a02b7": {
+  "titulo": "Estagiário de Dados — foco em Inteligência Artificial (NLP/LLMs)",
+  "link": "https://www.melhoresempregos.com/vaga/estagiario-de-dados-foco-em-inteligencia-artificial/remoto/542958/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "ia",
+   "bi",
+   "python",
+   "powerbi",
+   "web",
+   "mobile",
+   "apis",
+   "lideranca",
+   "estatistica",
+   "cloud"
+  ],
   "manuais": []
  }
 }
