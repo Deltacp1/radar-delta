@@ -9,7 +9,8 @@ Backend em **Django**, frontend em **TypeScript** (sem framework).
 - Radar em SVG com uma fatia por categoria, anéis de 7, 30, 90 dias e 6 meses, varredura animada e pulso nos prazos da semana
 - Contagem regressiva do próximo prazo e lista dos cinco seguintes
 - Indicadores: oportunidades abertas, prazos em 3 semanas, aderência alta, inscrições feitas
-- Filtros por categoria, busca por texto e filtro por status (em aberto, todas, inscritas, de interesse)
+- Filtros por categoria, modalidade (presencial, híbrido, remoto) e status (em aberto, todas, inscritas, de interesse), com busca por texto
+- Selo com a modalidade em cada card e na ficha de detalhe
 - Ficha de detalhe com o motivo da aderência ao perfil, todos os campos da planilha e link oficial
 - Marcação de status e "já me inscrevi", salva no navegador
 - Seção de perfil com competências e trajetória

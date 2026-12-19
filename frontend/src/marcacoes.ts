@@ -27,7 +27,7 @@ export function salvarMarcacao(chave: string, status: string, feito: boolean): b
   }
 }
 
-export interface Filtros { cat: string; st: string }
+export interface Filtros { cat: string; st: string; mod: string }
 
 export function lerFiltros(): Partial<Filtros> {
   try {

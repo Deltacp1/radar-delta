@@ -1,7 +1,7 @@
 from django.test import SimpleTestCase
 from django.urls import reverse
 
-from .services import CATEGORIAS, carregar, normalizar
+from .services import CATEGORIAS, carregar, modalidade, normalizar
 
 
 class NormalizacaoTests(SimpleTestCase):
@@ -46,6 +46,33 @@ class NormalizacaoTests(SimpleTestCase):
         self.assertEqual([c["chave"] for c in d["categorias"]], [c.chave for c in CATEGORIAS])
         self.assertGreater(len(d["itens"]), 0)
         self.assertEqual(len({i["chave"] for i in d["itens"]}), len(d["itens"]), "chaves únicas")
+
+
+class ModalidadeTests(SimpleTestCase):
+    def test_detecta_pelo_inicio_do_texto(self):
+        casos = {
+            "Presencial, São Paulo (SP)": "Presencial",
+            "Presencial (regra geral do programa) — São Paulo (SP)": "Presencial",
+            "Híbrido, São Paulo (SP), 3 dias presenciais": "Híbrido",
+            "HIBRIDO 4x1, Taboão da Serra (SP)": "Híbrido",
+            "Híbrido, 3 a 4 dias presenciais — Rio de Janeiro (RJ); sem vaga remota": "Híbrido",
+            "Remoto (teletrabalho integral), parcial ou presencial em Brasília": "Remoto",
+            "Híbrido ou presencial: São Paulo (SP)": "Híbrido ou presencial",
+            "Presencial ou híbrido, 30h/sem": "Híbrido ou presencial",
+            "Híbrido (3x/semana) ou presencial, conforme a área": "Híbrido ou presencial",
+            "Híbrido em algumas vagas, demais presenciais — SP": "Híbrido ou presencial",
+            "Híbrido em parte das vagas, outras presenciais (conferir na vaga)": "Híbrido ou presencial",
+            "Não informado (provável presencial; 30h/sem) — Campinas": "Não informado",
+            "Belo Horizonte (MG)": "Não informado",
+            "": "Não informado",
+        }
+        for texto, esperado in casos.items():
+            with self.subTest(texto=texto):
+                self.assertEqual(modalidade(texto), esperado)
+
+    def test_todo_item_tem_modalidade(self):
+        validas = {"Presencial", "Híbrido", "Remoto", "Híbrido ou presencial", "Não informado"}
+        self.assertLessEqual({i["modalidade"] for i in carregar()["itens"]}, validas)
 
 
 class ViewsTests(SimpleTestCase):

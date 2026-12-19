@@ -56,13 +56,13 @@ header h1{font-size:20px}
 
 .bar{position:sticky;top:60px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
-.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%;padding-bottom:2px}
 .chip{flex:none;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);padding:6px 14px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(11,20,51,.28)}
 .chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .chip b{font-weight:600;opacity:.7}
 #q{flex:1 1 200px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:8px 12px;font-size:16px}
-#fstatus{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:8px 10px;font-size:16px}
+#fstatus,#fmod{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:8px 10px;font-size:16px}
 
 main .wrap{padding-block:24px 40px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
@@ -82,6 +82,9 @@ main .wrap{padding-block:24px 40px}
 .card .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:12.5px;border-radius:6px;padding:2px 8px;background:var(--bg2);border:1px solid var(--line);color:var(--mute)}
 .tag.hot,.tag.alta{color:#07080D;background:var(--yel);border-color:var(--yel);font-weight:600}
+.tag.mod{color:#fff;background:var(--acc);border-color:var(--acc);font-weight:600}
+.tag.mod.vazio{color:var(--mute);background:transparent;border:1px dashed var(--dim);font-weight:500}
+#dmod{display:inline-block;margin-top:10px;font-size:14px;padding:4px 10px}
 .tag.st{color:var(--ink)}
 .empty{grid-column:1/-1;padding:40px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:var(--r)}
 
@@ -132,8 +135,8 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
  .bar .wrap{gap:8px;padding-block:10px}
  .chips{flex-basis:100%;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}
  .chips::-webkit-scrollbar{display:none}
- #q{flex:1 1 150px}
- #fstatus{flex:none;max-width:44%}
+ #q{flex:1 1 100%}
+ #fstatus,#fmod{flex:1 1 0;width:0}
  main .wrap{padding-block:16px 32px}
  .card{padding:14px;min-height:0}
  .count{padding:14px;gap:12px}

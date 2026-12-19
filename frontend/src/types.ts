@@ -2,6 +2,8 @@ export type CatKey = 'est' | 'bol' | 'ext' | 'mes' | 'pub' | 'des';
 
 export interface Categoria { chave: CatKey; nome: string; aba: string }
 
+export type Modalidade = 'Presencial' | 'Híbrido' | 'Remoto' | 'Híbrido ou presencial' | 'Não informado';
+
 /** Oportunidade como a API Django entrega (radar/services.py). */
 export interface ItemApi {
   chave: string;
@@ -14,6 +16,7 @@ export interface ItemApi {
   area: string;
   aderencia: string;
   local: string;
+  modalidade: Modalidade;
   remuneracao: string;
   prazo: string | null;
   prazo_texto: string;

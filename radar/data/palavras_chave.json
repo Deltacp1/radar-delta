@@ -17,13 +17,9 @@
  "est-14e1e39e65": {
   "titulo": "Programa de Estágio Vivo 2027 — Trilha Summer (8 semanas)",
   "link": "https://vivo.gupy.io/jobs/12889391",
-  "fonte": "pagina",
+  "fonte": "planilha",
   "extraido_em": "2026-12-18",
-  "termos": [
-   "lideranca",
-   "scrum",
-   "trabalho_equipe"
-  ],
+  "termos": [],
   "manuais": []
  },
  "est-002139a93a": {
@@ -344,9 +340,16 @@
  "est-5b33ea2e40": {
   "titulo": "Programa de Estágio Grupo Solví 2027 (dados e tecnologia)",
   "link": "https://programaestagiosolvi.gupy.io/",
-  "fonte": "planilha",
+  "fonte": "pagina",
   "extraido_em": "2026-12-18",
-  "termos": [],
+  "termos": [
+   "comunicacao",
+   "ingles",
+   "espanhol",
+   "automacao",
+   "lideranca",
+   "estatistica"
+  ],
   "manuais": []
  },
  "est-d9602585c3": {
@@ -409,6 +412,90 @@
   "termos": [
    "automacao"
   ],
+  "manuais": []
+ },
+ "est-978e1e19a4": {
+  "titulo": "1º Programa de Estágio Open Finance Brasil — Dados e Monitoramento / Tecnologia",
+  "link": "https://www.programadeestagioopenfinance.com/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "cpp",
+   "figma",
+   "ia",
+   "trabalho_equipe",
+   "ciencia_dados",
+   "dev_software",
+   "estatistica",
+   "bi",
+   "sql",
+   "html_css"
+  ],
+  "manuais": []
+ },
+ "est-59ff255106": {
+  "titulo": "Estágio Corporativo Itaú — Tecnologia / Dados & Analytics (banco de talentos)",
+  "link": "https://vemproitau.gupy.io/jobs/11511312",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "analise_dados",
+   "ia",
+   "lideranca",
+   "trabalho_equipe",
+   "ingles"
+  ],
+  "manuais": []
+ },
+ "est-2f840f7cf8": {
+  "titulo": "Programa de Estágio Shell 2027 — Computação, Dados e IA",
+  "link": "https://vagas.bettha.com/programa-estagio-shell-2027",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "ingles",
+   "trabalho_equipe",
+   "ia",
+   "ciencia_dados"
+  ],
+  "manuais": []
+ },
+ "est-730ee8ca62": {
+  "titulo": "Programa Estagiar Globo 2027 — trilha Tecnologia, Dados e IA",
+  "link": "https://www.ciadetalentos.com.br/globoestagiar/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "ia",
+   "lideranca",
+   "comunicacao",
+   "analise_dados"
+  ],
+  "manuais": []
+ },
+ "est-a1f7b4c3cf": {
+  "titulo": "Programa de Estágio Bunge 2027 — Tecnologia",
+  "link": "https://vemprabunge.across.jobs/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "automacao",
+   "dev_software",
+   "trabalho_equipe",
+   "analise_dados",
+   "scrum",
+   "ciencia_dados",
+   "comunicacao",
+   "estatistica"
+  ],
+  "manuais": []
+ },
+ "est-785dead368": {
+  "titulo": "Programa de Estágio Geração D 2027 (Dexco) — Tecnologia da Informação",
+  "link": "https://dexcogeracaod.gupy.io/",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-18",
+  "termos": [],
   "manuais": []
  }
 }

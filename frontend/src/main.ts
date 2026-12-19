@@ -21,12 +21,25 @@ let atual = 'all';
 let selecionado: Item | null = null;
 
 const fstatus = $<HTMLSelectElement>('fstatus');
+const fmod = $<HTMLSelectElement>('fmod');
 const busca = $<HTMLInputElement>('q');
 const det = $('det');
 
 const filtros = lerFiltros();
 if (filtros.cat) atual = filtros.cat;
 if (filtros.st) fstatus.value = filtros.st;
+if (filtros.mod) fmod.value = filtros.mod;
+
+/** Vaga "Híbrido ou presencial" aparece tanto no filtro Híbrido quanto no Presencial. */
+const temModalidade = (i: Item, m: string): boolean =>
+  i.modalidade === m || (i.modalidade === 'Híbrido ou presencial' && (m === 'Híbrido' || m === 'Presencial'));
+
+/** Mestrado e publicações não têm coluna de modalidade: sem informação, ficam sem selo. */
+const mostraModalidade = (i: Item): boolean =>
+  i.modalidade !== 'Não informado' || (i.categoria !== 'mes' && i.categoria !== 'pub');
+const classeModalidade = (i: Item): string => `tag mod${i.modalidade === 'Não informado' ? ' vazio' : ''}`;
+const rotuloModalidade = (i: Item): string =>
+  i.modalidade === 'Não informado' ? 'Modalidade não informada' : i.modalidade;
 
 /** Junta os dados da API com as marcações locais e calcula os dias restantes. */
 function montar(): void {
@@ -92,6 +105,7 @@ function renderGrade(): void {
   if (st === 'ativas') l = l.filter((i) => !i.encerrada);
   if (st === 'inscrito') l = l.filter((i) => i.feito || INSCRITOS.includes(i.status));
   if (st === 'interesse') l = l.filter((i) => i.status === 'Interessado');
+  if (fmod.value) l = l.filter((i) => temModalidade(i, fmod.value) && mostraModalidade(i));
   if (q) l = l.filter((i) => [i.titulo, i.organizacao, i.area, i.por_que, i.local].join(' ').toLowerCase().includes(q));
   l.sort((a, b) =>
     (Number(a.encerrada) - Number(b.encerrada)) ||
@@ -100,7 +114,7 @@ function renderGrade(): void {
 
   const g = $('grid');
   if (!l.length) {
-    g.innerHTML = `<div class="empty">${atual === 'bol' || atual === 'des'
+    g.innerHTML = `<div class="empty">${!itens.some((i) => i.categoria === atual) && atual !== 'all'
       ? 'Nenhuma oportunidade aberta nesta categoria agora. A varredura de sexta procura de novo.'
       : 'Nada com esses filtros.'}</div>`;
     return;
@@ -116,7 +130,8 @@ function renderGrade(): void {
     return `<article class="card" data-k="${esc(i.chave)}" style="--c:${cor(i.categoria)}">
       <div class="top"><span class="cat"><i></i>${esc(nome)}</span><span>${esc(i.tipo !== nome ? i.tipo : '')}</span></div>
       <h3><button type="button" class="card-open" data-k="${esc(i.chave)}">${esc(i.titulo)}</button></h3><div class="org">${esc(i.organizacao)}</div>${i.por_que ? `<p class="why">${esc(i.por_que)}</p>` : ''}
-      <div class="meta">${prazo}
+      <div class="meta">${mostraModalidade(i) ? `<span class="${classeModalidade(i)}">${esc(rotuloModalidade(i))}</span>` : ''}
+      ${prazo}
       ${i.aderencia ? `<span class="tag ${i.aderencia === 'Alta' ? 'alta' : ''}">Aderência ${esc(i.aderencia.toLowerCase())}</span>` : ''}
       <span class="tag st">${esc(i.status)}${i.feito ? ' ✓' : ''}</span></div>${cv}</article>`;
   }).join('');
@@ -130,6 +145,10 @@ function abrirFicha(chave: string): void {
   $('dcat').innerHTML = `<i style="background:${cor(it.categoria)}"></i>${esc(nomeCat[it.categoria])}`;
   $('dt').textContent = it.titulo;
   $('dorg').textContent = it.organizacao;
+  const dmod = $('dmod');
+  dmod.hidden = !mostraModalidade(it);
+  dmod.className = classeModalidade(it);
+  dmod.textContent = rotuloModalidade(it);
   const linhas: [string, string][] = [['Por que combina', it.por_que], ...it.campos].filter(([, v]) => v && v !== '—') as [string, string][];
   $('dl').innerHTML = linhas.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') +
     (it.dias !== null ? `<dt>Faltam</dt><dd><b style="color:var(--acc-t)">${esc(rotuloDias(it.dias))}</b></dd>` : '');
@@ -208,7 +227,7 @@ async function alternarCurriculo(btn: HTMLButtonElement): Promise<void> {
   }
 }
 
-const guardarFiltros = () => salvarFiltros({ cat: atual, st: fstatus.value });
+const guardarFiltros = () => salvarFiltros({ cat: atual, st: fstatus.value, mod: fmod.value });
 
 /* eventos */
 document.addEventListener('click', (e) => {
@@ -238,6 +257,7 @@ $('radar').addEventListener('keydown', (e) => {
 });
 busca.addEventListener('input', renderGrade);
 fstatus.addEventListener('change', () => { guardarFiltros(); renderGrade(); });
+fmod.addEventListener('change', () => { guardarFiltros(); renderGrade(); });
 $('dx').addEventListener('click', fecharFicha);
 $('scrim').addEventListener('click', fecharFicha);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && det.classList.contains('open')) fecharFicha(); });

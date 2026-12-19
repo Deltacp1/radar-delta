@@ -105,7 +105,7 @@ def _linha_oportunidade(g) -> dict:
             ("Tipo", texto(g(2))),
             ("Área", texto(g(5))),
             ("Aderência", texto(g(6))),
-            ("Local e modalidade", texto(g(7))),
+            ("Modalidade e local", texto(g(7))),
             ("Remuneração", texto(g(8))),
             ("Prazo final", data_br(prazo) if prazo else texto(g(9))),
             ("Início", data_br(data_iso(g(10))) or texto(g(10))),
@@ -200,6 +200,7 @@ def normalizar(planilha: dict) -> list[dict]:
             item.update(
                 chave=_chave(cat.chave, item["titulo"], item["organizacao"]),
                 categoria=cat.chave,
+                modalidade=modalidade(item["local"]),
                 aba=cat.aba,
                 linha=i + 2,  # linha 1 é o cabeçalho na planilha
             )
@@ -207,11 +208,29 @@ def normalizar(planilha: dict) -> list[dict]:
     return deduplicar(itens)
 
 
-STATUS_INICIAIS = {"Nova", "Aguardando edital", "Aguardando chamada", "Aberta", "Edital aberto"}
-
-
 def _sem_acento(t: str) -> str:
     return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+
+
+_HIBRIDO_OU_PRESENCIAL = re.compile(
+    r"^(hibrido ou presencial|presencial ou hibrido"
+    r"|hibrido em (algumas|parte)\b.*\bpresencia(l|is)\b)"
+)
+
+
+def modalidade(local: str) -> str:
+    """Modalidade indicada no início do texto de local, sem diferenciar acento ou maiúscula."""
+    t = re.sub(r"\([^)]*\)", " ", _sem_acento(local))  # "Híbrido (3x/semana) ou presencial"
+    t = " ".join(t.split())
+    if _HIBRIDO_OU_PRESENCIAL.match(t):
+        return "Híbrido ou presencial"
+    for inicio, nome in (("presencial", "Presencial"), ("hibrido", "Híbrido"), ("remoto", "Remoto")):
+        if t.startswith(inicio):
+            return nome
+    return "Não informado"
+
+
+STATUS_INICIAIS = {"Nova", "Aguardando edital", "Aguardando chamada", "Aberta", "Edital aberto"}
 
 
 def link_normalizado(link: str | None) -> str | None:

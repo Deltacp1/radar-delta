@@ -42,6 +42,13 @@
  <div class="wrap">
   <div class="chips" id="chips" role="toolbar" aria-label="Categorias"></div>
   <input id="q" type="search" placeholder="Buscar vaga ou empresa" aria-label="Buscar por título, organização ou área">
+  <select id="fmod" aria-label="Filtrar por modalidade">
+   <option value="">Qualquer modalidade</option>
+   <option value="Presencial">Presencial</option>
+   <option value="Híbrido">Híbrido</option>
+   <option value="Remoto">Remoto</option>
+   <option value="Não informado">Não informada</option>
+  </select>
   <select id="fstatus" aria-label="Filtrar por status">
    <option value="ativas">Em aberto</option>
    <option value="todas">Todas</option>
@@ -73,6 +80,7 @@
   <div class="hd"><span id="dcat" class="pill"></span><button class="x" id="dx" type="button" aria-label="Fechar">×</button></div>
   <h2 id="dt"></h2>
   <div id="dorg" style="color:var(--mute)"></div>
+  <span id="dmod" class="tag mod" hidden></span>
   <dl id="dl"></dl>
   <div class="ctl">
    <label for="dstatus">Status</label>
