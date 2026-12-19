@@ -3,7 +3,7 @@
   "titulo": "Estágio em Dados — Coordenação de Análise Antitruste 9",
   "link": "https://www.gov.br/cade/pt-br/assuntos/vagas-de-estagio-e-consultoria",
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "estatistica",
    "python",
@@ -18,7 +18,7 @@
   "titulo": "Programa de Estágio Vivo 2027 — Trilha Summer (8 semanas)",
   "link": "https://vivo.gupy.io/jobs/12889391",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "lideranca",
    "scrum",
@@ -30,7 +30,7 @@
   "titulo": "Programa de Estágio Grupo Boticário 2027 — área de Tecnologia",
   "link": "https://estagioboticario.eb.99jobs.com/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "comunicacao",
    "ciencia_dados",
@@ -49,7 +49,7 @@
   "titulo": "Programa de Estágio ENGIE e TAG 2027 — Engenharia, Operação e Manutenção",
   "link": "https://estagioengietag.eureca.me/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "comunicacao",
    "automacao",
@@ -75,7 +75,7 @@
   "titulo": "Programa de Estágio Superior Grupo Equatorial 2027",
   "link": "https://estagioequatorial.eureca.me/",
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [],
   "manuais": []
  },
@@ -83,7 +83,7 @@
   "titulo": "Programa de Estágio Mondelēz 2027 — Serviços Digitais",
   "link": "https://estagio.eureca.me/mdlz/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "trabalho_equipe",
    "dashboards",
@@ -96,7 +96,7 @@
   "titulo": "Programa de Estágio Eneva 2027",
   "link": "https://eneva.compleo.com.br/Visualizar/222677",
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [],
   "manuais": [
    "analise_dados"
@@ -106,7 +106,7 @@
   "titulo": "Estágio Short Job em Automation — Development (1º semestre de 2027)",
   "link": "https://carreiras.btgpactual.com/vagas/ops-automation/estagio-short-job-automation-development-1-semestre-de-2027/6188507004",
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "automacao",
    "python"
@@ -118,13 +118,12 @@
  "est-cc1a6ffbf9": {
   "titulo": "Programa de Estágio Cinpal 2027 — Tecnologia da Informação",
   "link": "https://vagas.academiadouniversitario.com.br/programas/programa-de-estagio-cinpal-2027",
-  "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-18",
   "termos": [
    "bi",
    "dashboards",
-   "ia",
-   "lideranca"
+   "ia"
   ],
   "manuais": []
  },
@@ -132,7 +131,7 @@
   "titulo": "CERN openlab Summer Student Programme 2027",
   "link": "https://careers.cern/?p=14772",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "fisica",
    "pesquisa",
@@ -152,7 +151,7 @@
   "titulo": "CERN Summer Student Programme 2027",
   "link": "https://careers.cern/summer",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "fisica",
    "pesquisa",
@@ -168,7 +167,7 @@
   "titulo": "Student Summer Research Fellowship 2027 (Computer Science)",
   "link": "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "pesquisa",
    "ingles",
@@ -185,7 +184,7 @@
   "titulo": "Visiting Student Research Program (VSRP)",
   "link": "https://admissions.kaust.edu.sa/research-program.html",
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "ml",
    "visao",
@@ -197,7 +196,7 @@
   "titulo": "PPGCC — Ciência da Computação",
   "link": "https://ppgcc.dcc.ufmg.br/",
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "visao",
    "ingles"
@@ -215,7 +214,7 @@
   "titulo": "Pós-graduação em Ciência da Computação (IC)",
   "link": "https://www.ic.unicamp.br/en/pos-graduacao/processo-seletivo/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "pesquisa",
    "ingles",
@@ -234,7 +233,7 @@
   "titulo": "PPGI — Informática",
   "link": null,
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [],
   "manuais": [
    "pesquisa",
@@ -249,7 +248,7 @@
   "titulo": "PPGCC — Ciência da Computação",
   "link": null,
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [],
   "manuais": [
    "pesquisa",
@@ -264,7 +263,7 @@
   "titulo": "PPgSC — Sistemas e Computação",
   "link": null,
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [],
   "manuais": [
    "pesquisa",
@@ -279,7 +278,7 @@
   "titulo": "Programa de Estágio Vivo 2027 — Trilha Expert (IA aplicada ao negócio)",
   "link": "https://vivo.gupy.io/jobs/12877728",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "ia",
    "lideranca",
@@ -294,7 +293,7 @@
   "titulo": "Programa de Estágio Vivo 2027 — Trilha Start",
   "link": "https://estagiovivo.com.br/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "ia",
    "automacao",
@@ -314,7 +313,7 @@
   "titulo": "FSB Start 2027 — Trilha Tecnologia e Dados",
   "link": "https://ciadeestagios.com.br/vagas/fsbholding/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "comunicacao",
    "ia",
@@ -327,7 +326,7 @@
   "titulo": "Programa de Estágio Corteva 2027 — vagas de Analytics, BI e TI",
   "link": "https://ciadeestagios.com.br/vagas/corteva/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "comunicacao",
    "ciencia_dados",
@@ -345,27 +344,21 @@
  "est-5b33ea2e40": {
   "titulo": "Programa de Estágio Grupo Solví 2027 (dados e tecnologia)",
   "link": "https://programaestagiosolvi.gupy.io/",
-  "fonte": "pagina",
-  "extraido_em": "2026-12-13",
-  "termos": [
-   "comunicacao",
-   "ingles",
-   "espanhol",
-   "automacao",
-   "lideranca",
-   "estatistica"
-  ],
+  "fonte": "planilha",
+  "extraido_em": "2026-12-18",
+  "termos": [],
   "manuais": []
  },
  "est-d9602585c3": {
   "titulo": "CI&T Next Gen 2027 — Desenvolvimento de Software",
   "link": "https://ciandt.com/pt-br/carreiras/programa-de-estagio",
   "fonte": "pagina",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "ia",
    "ingles",
    "dev_software",
+   "trabalho_equipe",
    "ciencia_dados",
    "sql",
    "espanhol"
@@ -376,7 +369,7 @@
   "titulo": "IAF Emerging Space Leaders (ESL) Grant 2027 — ida ao IAC 2027",
   "link": "https://www.iafastro.org/activities/next-generation/emerging-space-leaders-grant-programme/",
   "fonte": "planilha",
-  "extraido_em": "2026-12-13",
+  "extraido_em": "2026-12-18",
   "termos": [
    "aeroespacial"
   ],
@@ -386,5 +379,36 @@
    "lideranca",
    "trabalho_equipe"
   ]
+ },
+ "est-16f05400fb": {
+  "titulo": "Programa de Estágio Claro 2027 — trilha Tecnologia, Dados & IA",
+  "link": "https://www.vembrilharaqui.com.br/",
+  "fonte": "pagina",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "ia",
+   "analise_dados",
+   "ciencia_dados",
+   "estatistica",
+   "eng_dados",
+   "dashboards",
+   "sql",
+   "ml",
+   "automacao",
+   "dev_software",
+   "comunicacao",
+   "cloud"
+  ],
+  "manuais": []
+ },
+ "est-c848aeda8c": {
+  "titulo": "Programa Nacional de Estágio WEG 2027",
+  "link": "https://www.weg.net/estagio",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-18",
+  "termos": [
+   "automacao"
+  ],
+  "manuais": []
  }
 }

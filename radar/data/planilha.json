@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-18",
  "abas": {
   "Estágios": [
    [
@@ -16,7 +16,7 @@
     "Início de 2027 (retorno a partir de 11/01/2027)",
     "https://www.gov.br/cade/pt-br/assuntos/vagas-de-estagio-e-consultoria",
     "Pede Python e leitura técnica em inglês, com SQL e machine learning como desejáveis: é o que você faz na CPA desde 2025. Falta: prefere Economia/Estatística e pede econometria ou inferência estatística cursada.",
-    "Nova",
+    "Encerrada",
     false,
     null,
     "Inscrição por e-mail: recrutamentosg@cade.gov.br, assunto \"Processo Seletivo de Estágio – CGAA9/SG\". Prazo é este domingo. Conferir o Edital nº 905/2026 no site do CADE."
@@ -35,7 +35,7 @@
     "Jun/2027",
     "https://vivo.gupy.io/jobs/12889391",
     "Aceita graduandos a partir do 2º ano, sem janela de formatura, e termina antes do fim do seu curso. Falta: a área não é garantida em dados e exige 8 semanas presenciais em SP.",
-    "Nova",
+    "Encerrada",
     false,
     null,
     "Conferir se a Summer cobre moradia ou transporte. As trilhas Start e Expert da Vivo estão em linhas próprias."
@@ -50,14 +50,14 @@
     "Alta",
     "Híbrido, São Paulo (SP), 3 dias presenciais",
     "Não divulgada para a Expert (Start paga R$ 1.660–2.075)",
-    "2026-12-16",
+    "2027-01-10",
     "Mar–jun/2027",
     "https://vivo.gupy.io/jobs/12877728",
     "Trilha de IA aplicada ao negócio: combina com sua predição com ML na CPA, Python e o TCC em visão computacional.",
     "Nova",
     false,
     null,
-    "Exige formatura entre o 1º sem/2028 e o 1º sem/2029: precisa adiar o TCC para 2028. Mudança para SP."
+    "Reaberta: a trilha Expert (IA e Cibersegurança) recebe inscrições até 10/01/2027 (Na Prática, 16/12). Exige formatura entre o 1º sem/2028 e o 1º sem/2029: precisa adiar o TCC para 2028. Mudança para SP; 12 meses. Inscrição também por lp.napratica.org.br/programa-de-estagio-vivo."
    ],
    [
     "Vivo | Estágio 2027 — Trilha Start | estagiovivo.com.br",
@@ -73,7 +73,7 @@
     "Mar–jun/2027",
     "https://estagiovivo.com.br/",
     "Aceita qualquer bacharelado e tem vagas em várias capitais. A área é definida no processo, então dados não é garantido.",
-    "Nova",
+    "Encerrada",
     false,
     null,
     "Exige formatura entre mar/2028 e dez/2030: precisa adiar o TCC para 2028. Não tem vaga em Petrolina/Juazeiro."
@@ -244,10 +244,10 @@
     "2027",
     "https://eneva.compleo.com.br/Visualizar/222677",
     "Aceita qualquer graduação, em empresa de energia com área de dados. Falta: área não garantida e exige mudança para o RJ.",
-    "Nova",
+    "Encerrada",
     false,
     null,
-    "ÚLTIMO DIA É AMANHÃ (12/12). Exige formatura a partir do 2º sem/2028: precisa adiar o TCC."
+    "Encerrou em 12/12/2026. Exigia formatura a partir do 2º sem/2028."
    ],
    [
     "BTG Pactual | Estágio Short Job — Automation Development (1º sem/2027) | carreiras.btgpactual.com",
@@ -286,6 +286,44 @@
     false,
     null,
     "Só 1 vaga de TI. Janela de formatura varia por vaga: conferir na página."
+   ],
+   [
+    "Claro | Programa de Estágio 2027 | vembrilharaqui.com.br",
+    "2026-12-18",
+    "Estágio",
+    "Programa de Estágio Claro 2027 — trilha Tecnologia, Dados & IA",
+    "Claro Brasil",
+    "Dados / ML",
+    "Alta",
+    "Híbrido (3 dias presenciais), São Paulo (SP)",
+    "Não divulgada",
+    "2027-01-14",
+    "2027",
+    "https://www.vembrilharaqui.com.br/",
+    "65 vagas com foco em dados e IA, com trilhas de Tecnologia, Dados & IA e de Inovação, Dados & Negócios. Aceita Engenharia e Computação: combina com o ETL, os dashboards e a predição com ML da CPA.",
+    "Nova",
+    false,
+    null,
+    "A fonte não informa janela de formatura nem bolsa: conferir na página. Exige mudança para SP."
+   ],
+   [
+    "WEG | Programa de Estágio 2027 | weg.net/estagio",
+    "2026-12-18",
+    "Estágio",
+    "Programa Nacional de Estágio WEG 2027",
+    "WEG",
+    "Engenharia / Tecnologia",
+    "Média",
+    "Presencial em 13 cidades de SC, SP, MG e RS (ex.: Jaraguá do Sul, São Paulo, Betim)",
+    "Bolsa-auxílio (valor não divulgado)",
+    "2027-01-22",
+    "2027",
+    "https://www.weg.net/estagio",
+    "358 vagas em engenharia, tecnologia e computação numa grande indústria de automação. Falta: foco maior em engenharias elétrica, mecânica e automação; dados não é citado.",
+    "Nova",
+    false,
+    null,
+    "A fonte não informa janela de formatura: conferir. Não há vaga no Nordeste."
    ]
   ],
   "Bolsas e Pesquisa": [],
@@ -342,7 +380,7 @@
     "2027-07-02",
     "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
     "Pesquisa em computação com bolsa integral, ótimo para ML e visão computacional (seu TCC).",
-    "Nova",
+    "Encerrada",
     false,
     null,
     "Exige formatura prevista para 2028 ou depois: precisa adiar o TCC para 2028. Pede CV em inglês (modelo Europass), histórico traduzido, GPA e carta de motivação de 1 página. Resultado até o fim de fev/2027."
@@ -402,9 +440,7 @@
     "https://ppgcc.dcc.ufmg.br/",
     "Nota máxima e entrada por pré-projeto: um pré-projeto em visão computacional a partir do seu TCC pesa 30% da nota.",
     "Aguardando edital",
-    false,
-    null,
-    null
+    false
    ],
    [
     "Pós-graduação em Ciência da Computação (IC)",
@@ -421,9 +457,7 @@
     "https://www.ic.unicamp.br/en/pos-graduacao/processo-seletivo/",
     "Nota máxima, seleção sem prova. As 3 cartas de recomendação contam muito: vale começar a pedir em meados de 2027.",
     "Aguardando edital",
-    false,
-    null,
-    null
+    false
    ],
    [
     "PPGI — Informática",
@@ -440,9 +474,7 @@
     null,
     null,
     "Aguardando edital",
-    false,
-    null,
-    null
+    false
    ],
    [
     "PPGCC — Ciência da Computação",
@@ -459,9 +491,7 @@
     null,
     null,
     "Aguardando edital",
-    false,
-    null,
-    null
+    false
    ],
    [
     "PPgSC — Sistemas e Computação",
@@ -478,9 +508,7 @@
     null,
     null,
     "Aguardando edital",
-    false,
-    null,
-    null
+    false
    ]
   ],
   "Calendário de Submissões": [
@@ -790,6 +818,20 @@
     "Presencial, INPE São José dos Campos",
     "https://www.gov.br/inpe/pt-br/eventos/wete/",
     "Aguardando chamada",
+    false
+   ],
+   [
+    "Revista Tempo do Mundo (IPEA) — Dossiê \"Inteligência Artificial e Tecnologias Quânticas: Impactos e Desafios para a Segurança e a Defesa Nacional\"",
+    "Defesa, IA, soberania tecnológica, integração academia-militar",
+    "Conferir (chamada voltada a pesquisadores; submeter com orientador)",
+    "Versão do artigo da UNIFA (espaço como domínio estratégico) com foco em IA e dados de satélite",
+    "Aberta desde 30/06/2026",
+    "2027-03-30",
+    "A confirmar",
+    "2º sem/2027",
+    "Periódico on-line do IPEA, sem taxa; regras em /about/submissions",
+    "https://www.ipea.gov.br/revistas/index.php/rtm/IATQ",
+    "Aberta",
     false
    ]
   ],
