@@ -1,7 +1,7 @@
 import type { CatKey } from './types';
 
 export const HEX: Record<CatKey, string> = {
-  est: '#A98BFF', bol: '#3fd6b0', ext: '#ff8fbf', mes: '#6EA8FF', pub: '#F5F7FF', des: '#7ee0ff',
+  est: '#B3A6E6', bol: '#3fd6b0', ext: '#ff8fbf', mes: '#6EA8FF', pub: '#F4F1FF', des: '#7ee0ff',
 };
 export const cor = (k: CatKey): string => `var(--${k})`;
 

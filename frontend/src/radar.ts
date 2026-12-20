@@ -43,21 +43,21 @@ export function desenharRadar(svg: SVGSVGElement, cats: Categoria[], lista: Item
   const setor = 360 / cats.length;
 
   let s = `<defs><clipPath id="tclip"><path d="${triangulo(1)}"/></clipPath>
-  <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C4DFF" stop-opacity="0"/><stop offset="1" stop-color="#7C4DFF" stop-opacity=".38"/></linearGradient></defs>
-  <path d="${triangulo(1)}" fill="#0E1A4A" stroke="#7C4DFF" stroke-width="5" stroke-linejoin="round"/>`;
+  <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8372B8" stop-opacity="0"/><stop offset="1" stop-color="#8372B8" stop-opacity=".38"/></linearGradient></defs>
+  <path d="${triangulo(1)}" fill="#140248" stroke="#8372B8" stroke-width="5" stroke-linejoin="round"/>`;
 
   for (const [d, rot] of aneis) {
     const f = F(raio(d));
-    s += `<path d="${triangulo(f)}" fill="none" stroke="#2C3A7A"/>`;
+    s += `<path d="${triangulo(f)}" fill="none" stroke="#3B2591"/>`;
     const [x, y] = ponto(-Math.PI / 2, f);
-    s += `<text x="${x + 6}" y="${y + 16}" fill="#8F9AC6" font-size="12">${rot}</text>`;
+    s += `<text x="${x + 6}" y="${y + 16}" fill="#A99DD6" font-size="12">${rot}</text>`;
   }
 
   cats.forEach((c, i) => {
     const a = ((i * setor - 90) * Math.PI) / 180;
     const [x0, y0] = ponto(a, F(R0));
     const [x1, y1] = ponto(a, 1);
-    s += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#22306A"/>`;
+    s += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#2A1677"/>`;
     const m = (((i + 0.5) * setor - 90) * Math.PI) / 180;
     const [lx, ly] = ponto(m, 1.07);
     const ca = Math.cos(m);
@@ -67,8 +67,8 @@ export function desenharRadar(svg: SVGSVGElement, cats: Categoria[], lista: Item
 
   // varredura giratória e satélite no centro
   s += `<g clip-path="url(#tclip)"><g id="sweep"><path d="M${CX} ${CY} L${CX} ${CY - 320} A320 320 0 0 1 ${CX + 226.3} ${CY - 226.3} Z" fill="url(#sw)"/></g></g>`;
-  s += `<circle cx="${CX}" cy="${CY}" r="${R0 - 10}" fill="#07080D" stroke="#7C4DFF" stroke-opacity=".7"/>
-  <g transform="translate(${CX} ${CY}) rotate(-25)"><rect x="-30" y="-6" width="22" height="12" rx="1.5" fill="#7C4DFF"/><rect x="8" y="-6" width="22" height="12" rx="1.5" fill="#7C4DFF"/><path d="M-19 -6v12M19 -6v12" stroke="#07080D" stroke-width="1.2"/><rect x="-10" y="-1.5" width="20" height="3" fill="#F5F7FF"/><rect x="-7" y="-10" width="14" height="20" rx="3" fill="#F5F7FF"/><path d="M-4 -10 L0 -17 L4 -10" fill="none" stroke="#F5F7FF" stroke-width="1.8"/><circle cx="0" cy="-18" r="2.4" fill="#FFC83D"/></g>`;
+  s += `<circle cx="${CX}" cy="${CY}" r="${R0 - 10}" fill="#07001F" stroke="#8372B8" stroke-opacity=".7"/>
+  <g transform="translate(${CX} ${CY}) rotate(-25)"><rect x="-30" y="-6" width="22" height="12" rx="1.5" fill="#8372B8"/><rect x="8" y="-6" width="22" height="12" rx="1.5" fill="#8372B8"/><path d="M-19 -6v12M19 -6v12" stroke="#07001F" stroke-width="1.2"/><rect x="-10" y="-1.5" width="20" height="3" fill="#F4F1FF"/><rect x="-7" y="-10" width="14" height="20" rx="3" fill="#F4F1FF"/><path d="M-4 -10 L0 -17 L4 -10" fill="none" stroke="#F4F1FF" stroke-width="1.8"/><circle cx="0" cy="-18" r="2.4" fill="#CC9700"/></g>`;
 
   const porCat = new Map<string, Item[]>();
   for (const it of lista) {
@@ -86,8 +86,8 @@ export function desenharRadar(svg: SVGSVGElement, cats: Categoria[], lista: Item
       const tam = it.aderencia === 'Alta' ? 9 : 6.5;
       const urgente = it.dias !== null && it.dias <= 7;
       s += `<g class="blip" tabindex="0" role="button" data-k="${esc(it.chave)}" aria-label="${esc(it.titulo)}">` +
-        (urgente ? `<circle class="urg" cx="${x}" cy="${y}" r="${tam}" fill="none" stroke="#FFC83D" stroke-width="2"/>` : '') +
-        `<circle class="core" cx="${x}" cy="${y}" r="${tam}" fill="${HEX[c.chave]}" fill-opacity="${it.dias === null ? 0.45 : 1}" stroke="${urgente ? '#FFC83D' : '#07080D'}" stroke-width="${urgente ? 2.5 : 1.5}"/>` +
+        (urgente ? `<circle class="urg" cx="${x}" cy="${y}" r="${tam}" fill="none" stroke="#CC9700" stroke-width="2"/>` : '') +
+        `<circle class="core" cx="${x}" cy="${y}" r="${tam}" fill="${HEX[c.chave]}" fill-opacity="${it.dias === null ? 0.45 : 1}" stroke="${urgente ? '#CC9700' : '#07001F'}" stroke-width="${urgente ? 2.5 : 1.5}"/>` +
         `<title>${esc(it.titulo)}${it.dias !== null ? ` · ${it.dias} dias` : ''}</title></g>`;
     });
   });
