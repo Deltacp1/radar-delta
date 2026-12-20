@@ -1,17 +1,11 @@
 <article class="paper" lang="{% if cv.lang == 'en' %}en{% else %}pt-BR{% endif %}">
  <div class="cv-head">
   <h1>{{ cv.nome }}</h1>
-  <p class="cv-role">{{ cv.titulo }}</p>
   <p class="cv-contact"><span data-contato></span>{% for rotulo, url, curto in cv.links %}<a href="{{ url }}">{{ curto }}</a>{% if not forloop.last %} | {% endif %}{% endfor %}</p>
  </div>
 
  <h2>{{ cv.r.resumo }}</h2>
  <p>{{ cv.resumo }}</p>
-
- {% if cv.chave %}
- <h2>{{ cv.r.chave }}</h2>
- <p>{{ cv.chave|join:" | " }}</p>
- {% endif %}
 
  <h2>{{ cv.r.experiencia }}</h2>
  {% for e in cv.experiencias %}
@@ -25,7 +19,6 @@
  {% for f in cv.formacao %}
  <div class="cv-item">
   <p class="cv-line"><strong>{{ f.curso }}</strong> | {{ f.lugar }} | {{ f.periodo }}</p>
-  <ul><li>{{ f.detalhe }}</li></ul>
  </div>
  {% endfor %}
 
@@ -33,7 +26,7 @@
  <ul>{% for p in cv.projetos %}<li>{{ p }}</li>{% endfor %}</ul>
 
  <h2>{{ cv.r.competencias }}</h2>
- <ul>{% for g in cv.competencias %}<li><strong>{{ g.grupo }}:</strong> {% for s in g.itens %}{{ s.nome }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>{% endfor %}</ul>
+ <ul>{% for g in cv.competencias %}<li><strong>{{ g.grupo }}:</strong> {{ g.itens|join:", " }}</li>{% endfor %}</ul>
 
  <h2>{{ cv.r.certificacoes }}</h2>
  <p>{{ cv.certificacoes|join:" | " }}</p>

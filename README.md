@@ -77,8 +77,9 @@ Depois é só fazer commit e push.
 
 O card de cada vaga tem o botão "Ver currículo para esta vaga", que abre o currículo ali mesmo, com o botão de baixar em PDF (também existe a página própria em `/curriculo/<chave>/`). O currículo segue o formato ATS: uma coluna, fonte padrão, títulos de seção em texto, sem tabelas nem ícones, cabendo em uma página A4. Ele parte do currículo base em `radar/curriculo.py` e usa as palavras-chave encontradas na página oficial da vaga:
 
-- as experiências e projetos mais ligados à vaga sobem, e os termos pedidos ficam em negrito;
-- o resumo e as "competências-chave" mostram o que a vaga pede e você já tem, com as palavras da vaga;
+- o texto é o seu currículo original, sem cargo-alvo no topo e sem menção ao TCC;
+- uma frase só muda quando a vaga usa um termo equivalente a algo que você fez (por exemplo, "pipelines de dados (ETL)" no lugar de "processos de ETL" quando a vaga fala em engenharia de dados), e o resumo ganha uma frase sobre o que a vaga mais pede;
+- dentro de cada grupo de habilidades, as que a vaga pede vêm primeiro; nenhuma lista solta de palavras-chave entra no currículo;
 - o que a vaga pede e você ainda não tem aparece só na tela, como lacuna, e nunca entra no currículo;
 - vagas no exterior saem em inglês (dá para trocar o idioma na página);
 - e-mail, telefone e cidade são digitados na página e ficam só no navegador.

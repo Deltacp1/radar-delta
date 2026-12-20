@@ -41,7 +41,7 @@
    <h3>Da vaga e no seu currículo</h3>
    {% if cv.chave %}<ul class="cv-tags">{% for t in cv.chave %}<li class="ok">{{ t }}</li>{% endfor %}</ul>
    {% else %}<p class="cv-fonte">Nenhuma palavra-chave da vaga bateu com o currículo.</p>{% endif %}
-   <p class="cv-fonte">Essas palavras sobem para o resumo e para o topo das competências, e ficam em negrito nas experiências.</p>
+   <p class="cv-fonte">Onde a vaga usa um desses termos para algo que você já fez, a frase do seu currículo passa a usar o termo da vaga. O resto fica igual ao original.</p>
   </section>
 
   {% if cv.lacunas %}

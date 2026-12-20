@@ -105,10 +105,38 @@ class CurriculoTests(SimpleTestCase):
         self.assertNotIn("Estatística", texto)
         self.assertNotIn("Cloud", texto)
 
-    def test_termos_da_vaga_ficam_em_negrito(self):
+    def test_sem_palavras_chave_fica_o_original(self):
+        from .curriculo import BASE, adaptar
+        cv = adaptar(self._item(), None, "pt")
+        self.assertEqual(cv["experiencias"][0]["itens"], [i.texto["pt"] for i in BASE["experiencias"][0].itens])
+        self.assertEqual(cv["resumo"], BASE["resumo"].texto["pt"])
+
+    def test_so_muda_a_frase_que_a_vaga_pede(self):
         from .curriculo import adaptar
-        cv = adaptar(self._item(), {"termos": ["etl"]}, "pt")
-        self.assertIn("<strong>ETL</strong>", cv["experiencias"][0]["itens"][0])
+        base = adaptar(self._item(), None, "pt")
+        cv = adaptar(self._item(), {"termos": ["eng_dados"]}, "pt")
+        antes = [i for e in base["experiencias"] for i in e["itens"]] + base["projetos"]
+        depois = [i for e in cv["experiencias"] for i in e["itens"]] + cv["projetos"]
+        mudou = [(a, d) for a, d in zip(antes, depois) if a != d]
+        self.assertEqual(len(mudou), 1)
+        self.assertIn("pipelines de dados (ETL)", mudou[0][1])
+        self.assertTrue(cv["resumo"].startswith(base["resumo"]))
+
+    def test_versao_segue_o_termo_que_a_vaga_mais_repete(self):
+        from .curriculo import adaptar
+        cv = adaptar(self._item(), {"termos": ["ia", "ciencia_dados"]}, "pt")
+        self.assertIn("modelos de IA (machine learning)", cv["experiencias"][0]["itens"][2])
+        cv = adaptar(self._item(), {"termos": ["ciencia_dados", "ia"]}, "pt")
+        self.assertIn("ciência de dados e modelos", cv["experiencias"][0]["itens"][2])
+
+    def test_sem_cargo_tcc_nem_lista_de_palavras(self):
+        for cat in ("est", "ext"):
+            item = self._item(cat)
+            r = self.client.get(reverse("radar:curriculo", args=[item["chave"]]), {"parte": "bloco"})
+            folha = r.content.decode()[r.content.decode().index('<article class="paper"'):]
+            for proibido in ("TCC", "thesis", "Candidatura", "Applying for", "cv-role", "Estudante de Engenharia da Computação</p>",
+                             "Principais Competências", "Core Competencies", "<strong>Python", item["titulo"]):
+                self.assertNotIn(proibido, folha)
 
     def test_pagina_do_curriculo(self):
         item = self._item()
