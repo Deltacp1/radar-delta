@@ -3,7 +3,7 @@
   "titulo": "Estágio em Dados — Coordenação de Análise Antitruste 9",
   "link": "https://www.gov.br/cade/pt-br/assuntos/vagas-de-estagio-e-consultoria",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "estatistica",
    "python",
@@ -18,7 +18,7 @@
   "titulo": "Programa de Estágio Vivo 2027 — Trilha Summer (8 semanas)",
   "link": "https://vivo.gupy.io/jobs/12889391",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "lideranca",
    "scrum",
@@ -30,7 +30,7 @@
   "titulo": "Programa de Estágio Grupo Boticário 2027 — área de Tecnologia",
   "link": "https://estagioboticario.eb.99jobs.com/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "comunicacao",
    "ciencia_dados",
@@ -49,7 +49,7 @@
   "titulo": "Programa de Estágio ENGIE e TAG 2027 — Engenharia, Operação e Manutenção",
   "link": "https://estagioengietag.eureca.me/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "comunicacao",
    "automacao",
@@ -75,7 +75,7 @@
   "titulo": "Programa de Estágio Superior Grupo Equatorial 2027",
   "link": "https://estagioequatorial.eureca.me/",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [],
   "manuais": []
  },
@@ -83,7 +83,7 @@
   "titulo": "Programa de Estágio Mondelēz 2027 — Serviços Digitais",
   "link": "https://estagio.eureca.me/mdlz/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "trabalho_equipe",
    "dashboards",
@@ -96,7 +96,7 @@
   "titulo": "Programa de Estágio Eneva 2027",
   "link": "https://eneva.compleo.com.br/Visualizar/222677",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [],
   "manuais": [
    "analise_dados"
@@ -106,7 +106,7 @@
   "titulo": "Estágio Short Job em Automation — Development (1º semestre de 2027)",
   "link": "https://carreiras.btgpactual.com/vagas/ops-automation/estagio-short-job-automation-development-1-semestre-de-2027/6188507004",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "automacao",
    "python"
@@ -119,7 +119,7 @@
   "titulo": "Programa de Estágio Cinpal 2027 — Tecnologia da Informação",
   "link": "https://vagas.academiadouniversitario.com.br/programas/programa-de-estagio-cinpal-2027",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "bi",
    "dashboards",
@@ -131,7 +131,7 @@
   "titulo": "CERN openlab Summer Student Programme 2027",
   "link": "https://careers.cern/?p=14772",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "fisica",
    "pesquisa",
@@ -151,7 +151,7 @@
   "titulo": "CERN Summer Student Programme 2027",
   "link": "https://careers.cern/summer",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "fisica",
    "pesquisa",
@@ -166,14 +166,13 @@
  "ext-827254df9c": {
   "titulo": "Student Summer Research Fellowship 2027 (Computer Science)",
   "link": "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
-  "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-20",
   "termos": [
+   "ml",
+   "visao",
    "pesquisa",
-   "ingles",
-   "ciencia_dados",
-   "comunicacao",
-   "fisica"
+   "ingles"
   ],
   "manuais": [
    "ml",
@@ -184,7 +183,7 @@
   "titulo": "Visiting Student Research Program (VSRP)",
   "link": "https://admissions.kaust.edu.sa/research-program.html",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ml",
    "visao",
@@ -196,7 +195,7 @@
   "titulo": "PPGCC — Ciência da Computação",
   "link": "https://ppgcc.dcc.ufmg.br/",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "visao",
    "ingles"
@@ -213,12 +212,10 @@
  "mes-5b19a935fd": {
   "titulo": "Pós-graduação em Ciência da Computação (IC)",
   "link": "https://www.ic.unicamp.br/en/pos-graduacao/processo-seletivo/",
-  "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "fonte": "planilha",
+  "extraido_em": "2026-12-20",
   "termos": [
-   "pesquisa",
-   "ingles",
-   "ia"
+   "ingles"
   ],
   "manuais": [
    "pesquisa",
@@ -233,7 +230,7 @@
   "titulo": "PPGI — Informática",
   "link": null,
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [],
   "manuais": [
    "pesquisa",
@@ -248,7 +245,7 @@
   "titulo": "PPGCC — Ciência da Computação",
   "link": null,
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [],
   "manuais": [
    "pesquisa",
@@ -263,7 +260,7 @@
   "titulo": "PPgSC — Sistemas e Computação",
   "link": null,
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [],
   "manuais": [
    "pesquisa",
@@ -278,7 +275,7 @@
   "titulo": "Programa de Estágio Vivo 2027 — Trilha Expert (IA aplicada ao negócio)",
   "link": "https://vivo.gupy.io/jobs/12877728",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "lideranca",
@@ -293,7 +290,7 @@
   "titulo": "Programa de Estágio Vivo 2027 — Trilha Start",
   "link": "https://estagiovivo.com.br/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "automacao",
@@ -313,7 +310,7 @@
   "titulo": "FSB Start 2027 — Trilha Tecnologia e Dados",
   "link": "https://ciadeestagios.com.br/vagas/fsbholding/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "comunicacao",
    "ia",
@@ -326,7 +323,7 @@
   "titulo": "Programa de Estágio Corteva 2027 — vagas de Analytics, BI e TI",
   "link": "https://ciadeestagios.com.br/vagas/corteva/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "comunicacao",
    "ciencia_dados",
@@ -345,7 +342,7 @@
   "titulo": "Programa de Estágio Grupo Solví 2027 (dados e tecnologia)",
   "link": "https://programaestagiosolvi.gupy.io/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "comunicacao",
    "ingles",
@@ -360,7 +357,7 @@
   "titulo": "CI&T Next Gen 2027 — Desenvolvimento de Software",
   "link": "https://ciandt.com/pt-br/carreiras/programa-de-estagio",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "ingles",
@@ -376,7 +373,7 @@
   "titulo": "IAF Emerging Space Leaders (ESL) Grant 2027 — ida ao IAC 2027",
   "link": "https://www.iafastro.org/activities/next-generation/emerging-space-leaders-grant-programme/",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "aeroespacial"
   ],
@@ -391,7 +388,7 @@
   "titulo": "Programa de Estágio Claro 2027 — trilha Tecnologia, Dados & IA",
   "link": "https://www.vembrilharaqui.com.br/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "analise_dados",
@@ -412,7 +409,7 @@
   "titulo": "Programa Nacional de Estágio WEG 2027",
   "link": "https://www.weg.net/estagio",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "automacao"
   ],
@@ -422,7 +419,7 @@
   "titulo": "1º Programa de Estágio Open Finance Brasil — Dados e Monitoramento / Tecnologia",
   "link": "https://www.programadeestagioopenfinance.com/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "cpp",
    "figma",
@@ -441,7 +438,7 @@
   "titulo": "Estágio Corporativo Itaú — Tecnologia / Dados & Analytics (banco de talentos)",
   "link": "https://vemproitau.gupy.io/jobs/11511312",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "analise_dados",
    "ia",
@@ -455,7 +452,7 @@
   "titulo": "Programa de Estágio Shell 2027 — Computação, Dados e IA",
   "link": "https://vagas.bettha.com/programa-estagio-shell-2027",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ingles",
    "trabalho_equipe",
@@ -468,7 +465,7 @@
   "titulo": "Programa Estagiar Globo 2027 — trilha Tecnologia, Dados e IA",
   "link": "https://www.ciadetalentos.com.br/globoestagiar/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "lideranca",
@@ -481,7 +478,7 @@
   "titulo": "Programa de Estágio Bunge 2027 — Tecnologia",
   "link": "https://vemprabunge.across.jobs/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "automacao",
    "dev_software",
@@ -498,7 +495,7 @@
   "titulo": "Programa de Estágio Geração D 2027 (Dexco) — Tecnologia da Informação",
   "link": "https://dexcogeracaod.gupy.io/",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [],
   "manuais": []
  },
@@ -506,7 +503,7 @@
   "titulo": "Estágio em Engenharia de IA — Python e agentes de IA",
   "link": "https://hsnlabs.ai/vagas/estagio-engenharia-ia/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "automacao",
@@ -526,13 +523,15 @@
   "titulo": "Estágio em Desenvolvimento Back-end — Python e AI Agents",
   "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/7r9zt.md",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "python",
    "ia",
    "apis",
    "sql",
    "postgresql",
+   "web",
+   "lideranca",
    "docker"
   ],
   "manuais": []
@@ -541,15 +540,12 @@
   "titulo": "Estágio LAB — Inteligência Artificial e Desenvolvimento Full Stack",
   "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/7suwd.md",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "python",
    "sql",
-   "web",
-   "apis",
-   "git",
-   "lideranca"
+   "git"
   ],
   "manuais": []
  },
@@ -557,13 +553,13 @@
   "titulo": "Estágio em Data Science",
   "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/55fjv.md",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
-   "analise_dados",
    "ciencia_dados",
+   "ia",
+   "cloud",
    "python",
-   "sql",
-   "ia"
+   "sql"
   ],
   "manuais": []
  },
@@ -571,16 +567,17 @@
   "titulo": "Estágio Funcional de Sistemas",
   "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/c2xwf.md",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "sql",
+   "ia",
    "dev_software",
    "python",
-   "ia",
+   "web",
    "apis",
+   "lideranca",
    "gestao_projetos",
-   "comunicacao",
-   "cloud"
+   "comunicacao"
   ],
   "manuais": []
  },
@@ -588,26 +585,23 @@
   "titulo": "Estágio em Organização e Análise de Dados Educacionais",
   "link": "https://vagas.comunidadevibecoders.com.br/vagas/estagio/e25j7.md",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
-   "analise_dados",
-   "excel",
    "ciencia_dados",
-   "python",
-   "ia",
-   "web",
+   "excel",
+   "cloud",
+   "analise_dados",
    "bi",
    "dashboards",
+   "python",
    "sql",
    "powerbi",
+   "ia",
    "automacao",
    "apis",
-   "lideranca",
    "comunicacao",
    "trabalho_equipe",
-   "estatistica",
-   "cloud",
-   "java"
+   "estatistica"
   ],
   "manuais": []
  },
@@ -615,7 +609,7 @@
   "titulo": "Data Scientist (Student Conversion) — estágio",
   "link": "https://careers.ibm.com/en_US/careers/JobDetail/Data-Scientist-STUDENT-CONVERSION/144913",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ml",
    "ciencia_dados",
@@ -629,7 +623,7 @@
   "titulo": "Estagiário(a) — Agentes de IA",
   "link": "https://br.indeed.com/q-estagio-ti-l-remote-vagas.html",
   "fonte": "planilha",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "python"
@@ -640,7 +634,7 @@
   "titulo": "Estagiário de Dados — foco em Inteligência Artificial (NLP/LLMs)",
   "link": "https://www.melhoresempregos.com/vaga/estagiario-de-dados-foco-em-inteligencia-artificial/remoto/542958/",
   "fonte": "pagina",
-  "extraido_em": "2026-12-18",
+  "extraido_em": "2026-12-20",
   "termos": [
    "ia",
    "bi",
