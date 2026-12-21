@@ -152,3 +152,66 @@ class CurriculoTests(SimpleTestCase):
     def test_publicacao_nao_tem_curriculo(self):
         r = self.client.get(reverse("radar:curriculo", args=[self._item("pub")["chave"]]))
         self.assertEqual(r.status_code, 404)
+
+
+class SincroniaTests(SimpleTestCase):
+    """Marcações compartilhadas entre aparelhos, com o GitHub simulado."""
+
+    def setUp(self):
+        from unittest import mock
+        from . import sincronia
+        self.sinc = sincronia
+        sincronia._cache.update(em=0.0, dados=None)
+        self.repo = {"dados": {}, "sha": None}
+
+        def falso(metodo, corpo=None):
+            import base64, json
+            if metodo == "GET":
+                if self.repo["sha"] is None:
+                    return None
+                return {"content": base64.b64encode(json.dumps(self.repo["dados"]).encode()).decode(), "sha": self.repo["sha"]}
+            self.repo["dados"] = json.loads(base64.b64decode(corpo["content"]))
+            self.repo["sha"] = "s" + str(len(self.repo["dados"]))
+            self.assertEqual(corpo["branch"], "marcacoes")
+            return {}
+
+        env = mock.patch.dict("os.environ", {"GITHUB_TOKEN": "t", "RADAR_SENHA": "segredo"})
+        env.start()
+        self.addCleanup(env.stop)
+        p = mock.patch.object(sincronia, "_pedido", side_effect=falso)
+        p.start()
+        self.addCleanup(p.stop)
+        self.item = carregar()["itens"][0]
+
+    def post(self, corpo, senha="segredo"):
+        import json
+        return self.client.post(reverse("radar:marcacoes"), data=json.dumps(corpo), content_type="application/json",
+                                headers={"X-Radar-Senha": senha})
+
+    def test_senha_errada_nao_grava(self):
+        r = self.post({"chave": self.item["chave"], "status": "Inscrito", "feito": True, "em": "2026-12-21T10:00:00Z"}, senha="x")
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(self.repo["dados"], {})
+
+    def test_marcacao_aparece_na_api(self):
+        r = self.post({"chave": self.item["chave"], "status": "Inscrito", "feito": True, "em": "2026-12-21T10:00:00Z"})
+        self.assertEqual(r.status_code, 200)
+        api = self.client.get(reverse("radar:oportunidades")).json()
+        self.assertTrue(api["sincronia"])
+        it = next(i for i in api["itens"] if i["chave"] == self.item["chave"])
+        self.assertEqual((it["status"], it["feito"], it["marcado_em"]), ("Inscrito", True, "2026-12-21T10:00:00Z"))
+
+    def test_marcacao_mais_antiga_nao_sobrescreve(self):
+        self.post({"chave": self.item["chave"], "status": "Inscrito", "feito": True, "em": "2026-12-21T10:00:00Z"})
+        self.post({"chave": self.item["chave"], "status": "Nova", "feito": False, "em": "2026-12-20T10:00:00Z"})
+        self.assertTrue(self.repo["dados"][self.item["chave"]]["feito"])
+
+    def test_status_invalido_recusado(self):
+        r = self.post({"chave": self.item["chave"], "status": "Qualquer", "feito": True, "em": "2026-12-21T10:00:00Z"})
+        self.assertEqual(r.status_code, 400)
+
+    def test_sem_variaveis_fica_desligada(self):
+        from unittest import mock
+        with mock.patch.dict("os.environ", {"GITHUB_TOKEN": "", "RADAR_SENHA": ""}):
+            self.assertFalse(self.client.get(reverse("radar:oportunidades")).json()["sincronia"])
+            self.assertEqual(self.post({"verificar": True}).status_code, 503)

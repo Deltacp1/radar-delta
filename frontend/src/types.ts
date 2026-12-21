@@ -27,6 +27,8 @@ export interface ItemApi {
   status_possiveis: string[];
   rotulo_feito: string;
   campos: [string, string][];
+  /** Quando a marcação sincronizada (celular, notebook, widget) foi feita, se houver. */
+  marcado_em?: string;
 }
 
 export interface RespostaApi {
@@ -34,6 +36,8 @@ export interface RespostaApi {
   categorias: Categoria[];
   status_encerrados: string[];
   itens: ItemApi[];
+  /** true quando o servidor guarda as marcações no GitHub para todos os aparelhos. */
+  sincronia?: boolean;
 }
 
 /** Item já com o estado calculado no navegador (dias restantes e marcações). */

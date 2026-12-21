@@ -37,7 +37,7 @@ radar-delta/
 └── frontend/                 # código-fonte TypeScript
     ├── src/main.ts           # estado, filtros, cards, ficha de detalhe
     ├── src/radar.ts          # desenho do radar em SVG
-    ├── src/marcacoes.ts      # marcações no localStorage
+    ├── src/marcacoes.ts      # marcações no localStorage e envio ao servidor
     ├── src/curriculo.ts      # contatos e PDF da página de currículo
     └── src/types.ts, util.ts
 ```
@@ -94,7 +94,9 @@ Páginas que não abrem caem no texto da própria planilha. Termos extras para u
 
 ### Marcações
 
-O site é público, então as marcações (status e "já me inscrevi") ficam no `localStorage` de cada navegador. Ninguém consegue alterar os dados de outra pessoa, e não é preciso banco de dados.
+As marcações (status e "já me inscrevi") ficam no `localStorage` de cada navegador. Com a sincronia ligada, um aparelho conectado com a senha também as envia ao servidor, que as grava em `marcacoes.json` no branch `marcacoes` deste repositório (`radar/sincronia.py`). Assim o celular, o notebook e o widget mostram o mesmo, sem banco de dados, e quem visita o site sem a senha não altera nada. O branch fica separado do `main` para que uma marcação não gere um novo deploy.
+
+Para ligar, defina no ambiente do servidor `GITHUB_TOKEN` (token com permissão de escrita no conteúdo deste repositório) e `RADAR_SENHA` (a senha que cada aparelho informa uma vez). Sem elas, o site funciona como antes, só com o `localStorage`.
 
 ## Rodando localmente
 

@@ -1,12 +1,13 @@
 import { lerContatos, mostrarContatos } from './contatos';
 import { desenharRadar } from './radar';
-import { lerFiltros, lerMarcacoes, salvarFiltros, salvarMarcacao } from './marcacoes';
+import { enviarMarcacao, esquecerSenha, guardarSenha, lerFiltros, lerMarcacoes, lerSenha, salvarFiltros, salvarMarcacao } from './marcacoes';
 import type { Categoria, CatKey, Item, Perfil, RespostaApi } from './types';
 import { $, cor, diasAte, esc, fmtData, parseData, rotuloDias } from './util';
 
 const script = document.getElementById('app-script') as HTMLScriptElement;
 const API = script.dataset.api ?? '/api/oportunidades/';
 const API_PERFIL = script.dataset.perfil ?? '/api/perfil/';
+const API_MARCACOES = script.dataset.marcacoes ?? '/api/marcacoes/';
 const URL_CURRICULO = script.dataset.curriculo ?? '/curriculo/CHAVE/';
 const urlCurriculo = (chave: string) => URL_CURRICULO.replace('CHAVE', encodeURIComponent(chave));
 
@@ -50,7 +51,9 @@ function montar(): void {
   if (!dados) return;
   const marcas = lerMarcacoes();
   itens = dados.itens.map((base) => {
-    const m = marcas[base.chave];
+    // vale a marcação mais recente: a deste navegador ou a sincronizada pelo servidor
+    const local = marcas[base.chave];
+    const m = local && (!base.marcado_em || local.em > base.marcado_em) ? local : undefined;
     const status = m?.status ?? base.status;
     const feito = typeof m?.feito === 'boolean' ? m.feito : base.feito;
     const dias = diasAte(parseData(base.prazo));
@@ -58,7 +61,7 @@ function montar(): void {
       ...base,
       status,
       feito,
-      marcada: !!m,
+      marcada: !!m || !!base.marcado_em,
       dias,
       encerrada: dados!.status_encerrados.includes(status) || (dias !== null && dias < 0),
     };
@@ -169,9 +172,7 @@ function abrirFicha(chave: string): void {
   ds.innerHTML = opcoes.map((s) => `<option ${s === it.status ? 'selected' : ''}>${esc(s)}</option>`).join('');
   $<HTMLInputElement>('ddone').checked = it.feito;
   $('ddonel').textContent = it.rotulo_feito;
-  $('dnote').textContent = it.marcada
-    ? 'Marcação salva neste navegador.'
-    : 'Suas marcações ficam salvas neste navegador.';
+  mostrarSincronia();
 
   const cv = $<HTMLAnchorElement>('dcv');
   cv.hidden = it.categoria === 'pub';
@@ -192,15 +193,75 @@ function fecharFicha(): void {
   selecionado = null;
 }
 
-function salvarFicha(): void {
+async function salvarFicha(): Promise<void> {
   if (!selecionado) return;
   const status = $<HTMLSelectElement>('dstatus').value;
   const feito = $<HTMLInputElement>('ddone').checked;
   const chave = selecionado.chave;
-  const ok = salvarMarcacao(chave, status, feito);
+  const marca = salvarMarcacao(chave, status, feito);
   montar();
   selecionado = itens.find((i) => i.chave === chave) ?? null;
-  $('dnote').textContent = ok ? 'Salvo neste navegador.' : 'Não consegui salvar: o navegador bloqueou o armazenamento local.';
+  if (!marca) {
+    $('dnote').textContent = 'Não consegui salvar: o navegador bloqueou o armazenamento local.';
+    return;
+  }
+  if (!conectado()) {
+    $('dnote').textContent = 'Salvo neste navegador.';
+    return;
+  }
+  $('dnote').textContent = 'Salvando em todos os aparelhos…';
+  const r = await enviarMarcacao(API_MARCACOES, lerSenha(), { chave, ...marca });
+  if (r === 403) esquecerSenha();
+  $('dnote').textContent = r === 200 ? 'Salvo no celular, no notebook e no widget.'
+    : r === 403 ? 'A senha mudou: conecte este aparelho de novo. A marcação ficou salva só aqui.'
+    : 'Salvo neste navegador. Não consegui sincronizar agora: tento de novo quando a página abrir.';
+  mostrarSincronia(false);
+}
+
+/* sincronia entre aparelhos */
+const conectado = (): boolean => !!dados?.sincronia && !!lerSenha();
+
+function mostrarSincronia(nota = true): void {
+  $('dsync').hidden = !dados?.sincronia || !!lerSenha();
+  if (nota) {
+    $('dnote').textContent = conectado()
+      ? 'Suas marcações aparecem no celular, no notebook e no widget.'
+      : 'Suas marcações ficam salvas neste navegador.';
+  }
+}
+
+/** Manda ao servidor as marcações deste navegador mais novas que as sincronizadas (feitas offline ou antes de conectar). */
+async function enviarPendentes(): Promise<void> {
+  if (!dados || !conectado()) return;
+  const marcas = lerMarcacoes();
+  let mudou = false;
+  for (const base of dados.itens) {
+    const m = marcas[base.chave];
+    if (m && (!base.marcado_em || m.em > base.marcado_em)) {
+      const r = await enviarMarcacao(API_MARCACOES, lerSenha(), { chave: base.chave, ...m });
+      if (r === 403) { esquecerSenha(); break; }
+      if (r === 200) mudou = true;
+    }
+  }
+  if (mudou) await buscarDados();
+}
+
+async function conectar(): Promise<void> {
+  const campo = $<HTMLInputElement>('dsenha');
+  const senha = campo.value;
+  if (!senha) { campo.focus(); return; }
+  $('dnote').textContent = 'Conferindo a senha…';
+  const r = await enviarMarcacao(API_MARCACOES, senha, { verificar: true });
+  if (r !== 200) {
+    $('dnote').textContent = r === 403 ? 'Senha incorreta.' : 'Não consegui falar com o servidor agora. Tente de novo.';
+    return;
+  }
+  guardarSenha(senha);
+  campo.value = '';
+  mostrarSincronia(false);
+  $('dnote').textContent = 'Aparelho conectado. Enviando o que você já tinha marcado aqui…';
+  await enviarPendentes();
+  $('dnote').textContent = 'Aparelho conectado: suas marcações aparecem no celular, no notebook e no widget.';
 }
 
 /* currículo dentro do card */
@@ -273,6 +334,12 @@ $('dx').addEventListener('click', fecharFicha);
 $('scrim').addEventListener('click', fecharFicha);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && det.classList.contains('open')) fecharFicha(); });
 $('dstatus').addEventListener('change', salvarFicha);
+$('dsenhab').addEventListener('click', conectar);
+$('dsenha').addEventListener('keydown', (e) => { if (e.key === 'Enter') conectar(); });
+// ao voltar para a aba, traz o que foi marcado em outro aparelho
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && dados?.sincronia && !det.classList.contains('open')) buscarDados().catch(() => {});
+});
 $<HTMLInputElement>('ddone').addEventListener('change', (e) => {
   const marcado = (e.target as HTMLInputElement).checked;
   if (marcado && selecionado) {
@@ -299,21 +366,26 @@ function renderPerfil(p: Perfil): void {
   $('tl').innerHTML = p.trajetoria.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 }
 
+async function buscarDados(): Promise<void> {
+  const r = await fetch(API, { cache: 'no-store' });
+  if (!r.ok) throw new Error(String(r.status));
+  dados = (await r.json()) as RespostaApi;
+  cats = dados.categorias;
+  nomeCat = Object.fromEntries(cats.map((c) => [c.chave, c.nome]));
+  montar();
+}
+
 async function iniciar(): Promise<void> {
   fetch(API_PERFIL).then((r) => r.json()).then(renderPerfil).catch(() => { /* perfil é opcional */ });
   try {
-    const r = await fetch(API);
-    if (!r.ok) throw new Error(String(r.status));
-    dados = (await r.json()) as RespostaApi;
-    cats = dados.categorias;
-    nomeCat = Object.fromEntries(cats.map((c) => [c.chave, c.nome]));
-    const quando = fmtData(parseData(dados.atualizado_em));
+    await buscarDados();
+    const quando = fmtData(parseData(dados!.atualizado_em));
     // aviso visível quando a cópia da planilha passou de 2 dias sem atualização (a rotina é diária)
-    const idade = diasAte(parseData(dados.atualizado_em));
+    const idade = diasAte(parseData(dados!.atualizado_em));
     if (idade !== null && idade < -2) pill('warn', `Planilha de ${quando}: desatualizada`);
     else pill('live', `Planilha de ${quando}`);
     $('stamp').textContent = `Dados da planilha de ${quando}`;
-    montar();
+    enviarPendentes();
   } catch {
     pill('warn', 'Não consegui carregar os dados');
     $('grid').innerHTML = '<div class="empty">Não consegui carregar as oportunidades. Recarregue a página.</div>';

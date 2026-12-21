@@ -86,6 +86,10 @@
    <select id="dstatus"></select>
    <div class="row"><input type="checkbox" id="ddone"><label for="ddone" id="ddonel" style="color:var(--ink)">Já me inscrevi</label></div>
    <p class="note" id="dnote"></p>
+   <div id="dsync" class="sync" hidden>
+    <label for="dsenha">Para ver as mesmas marcações no celular, no notebook e no widget, conecte este aparelho uma vez.</label>
+    <div class="row"><input id="dsenha" type="password" autocomplete="current-password" placeholder="Senha de sincronização"><button class="btn" id="dsenhab" type="button">Conectar</button></div>
+   </div>
   </div>
   <div class="acts">
    <a class="btn main go" id="dgo" target="_blank" rel="noopener">Abrir página oficial</a>
@@ -94,6 +98,6 @@
  </aside>
 </div>
 
-<script type="module" src="{% static 'radar/js/main.js' %}" data-api="{% url 'radar:oportunidades' %}" data-perfil="{% url 'radar:perfil' %}" data-curriculo="{% url 'radar:curriculo' 'CHAVE' %}" id="app-script"></script>
+<script type="module" src="{% static 'radar/js/main.js' %}" data-api="{% url 'radar:oportunidades' %}" data-marcacoes="{% url 'radar:marcacoes' %}" data-perfil="{% url 'radar:perfil' %}" data-curriculo="{% url 'radar:curriculo' 'CHAVE' %}" id="app-script"></script>
 </body>
 </html>
