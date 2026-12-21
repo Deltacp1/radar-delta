@@ -11,6 +11,9 @@ const URL_CURRICULO = script.dataset.curriculo ?? '/curriculo/CHAVE/';
 const urlCurriculo = (chave: string) => URL_CURRICULO.replace('CHAVE', encodeURIComponent(chave));
 
 const INSCRITOS = ['Inscrito', 'Em processo', 'Enviado', 'Aprovado', 'Aceito'];
+/** Inscrição feita: a caixa "Já me inscrevi/Já enviei" marcada ou um status de quem já se candidatou. */
+const realizada = (i: Item): boolean => i.feito || INSCRITOS.includes(i.status);
+const FEITAS = 'feitas';
 const INICIAIS = ['Nova', 'Interessado', 'Aguardando edital', 'Edital aberto', 'Aguardando chamada', 'Aberta'];
 
 let dados: RespostaApi | null = null;
@@ -27,7 +30,8 @@ const det = $('det');
 
 const filtros = lerFiltros();
 if (filtros.cat) atual = filtros.cat;
-if (filtros.st) fstatus.value = filtros.st;
+if (filtros.st === 'inscrito') atual = FEITAS; // filtro antigo virou a aba própria
+else if (filtros.st) fstatus.value = filtros.st;
 if (filtros.mod) fmod.value = filtros.mod;
 
 /** Vaga "Híbrido ou presencial" aparece tanto no filtro Híbrido quanto no Presencial. */
@@ -63,7 +67,8 @@ function montar(): void {
 }
 
 function render(): void {
-  const abertas = itens.filter((i) => !i.encerrada);
+  // O que já foi feito sai do radar, dos prazos e das abas por categoria: fica só em "Inscrições realizadas".
+  const abertas = itens.filter((i) => !i.encerrada && !realizada(i));
   desenharRadar($('radar') as unknown as SVGSVGElement, cats, abertas);
 
   const comData = abertas.filter((i) => i.dias !== null).sort((a, b) => a.dias! - b.dias!);
@@ -85,15 +90,19 @@ function render(): void {
     [abertas.filter((i) => i.categoria !== 'pub' && i.categoria !== 'mes').length, 'oportunidades abertas'],
     [comData.filter((i) => i.dias! <= 21).length, 'prazos em 3 semanas'],
     [abertas.filter((i) => i.aderencia === 'Alta').length, 'com aderência alta'],
-    [itens.filter((i) => i.feito).length, 'inscrições feitas'],
+    [itens.filter(realizada).length, 'inscrições realizadas'],
   ];
   $('stats').innerHTML = stats.map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join('');
 
-  const conta = (k: string) => itens.filter((i) => (k === 'all' || i.categoria === k) && !i.encerrada).length;
+  const conta = (k: string) => abertas.filter((i) => k === 'all' || i.categoria === k).length;
   const chips: { chave: string; nome: string }[] = [{ chave: 'all', nome: 'Tudo' }, ...cats];
-  $('chips').innerHTML = chips.map((c) =>
-    `<button class="chip" type="button" data-c="${c.chave}" aria-pressed="${atual === c.chave}">${c.chave !== 'all' ? `<i style="background:${cor(c.chave as CatKey)}"></i>` : ''}${esc(c.nome)} <b>${conta(c.chave)}</b></button>`,
-  ).join('');
+  const botao = (c: { chave: string; nome: string }) =>
+    `<button class="chip" type="button" data-c="${c.chave}" aria-pressed="${atual === c.chave}">${c.chave !== 'all' ? `<i style="background:${cor(c.chave as CatKey)}"></i>` : ''}${esc(c.nome)} <b>${conta(c.chave)}</b></button>`;
+  // "Inscrições realizadas" logo depois de "Tudo", para ficar visível sem rolar a faixa no celular.
+  $('chips').innerHTML = botao(chips[0]) +
+    `<button class="chip feitas" type="button" data-c="${FEITAS}" aria-pressed="${atual === FEITAS}"><span aria-hidden="true">✓</span>Inscrições realizadas <b>${itens.filter(realizada).length}</b></button>` +
+    chips.slice(1).map(botao).join('');
+  fstatus.disabled = atual === FEITAS;
 
   renderGrade();
 }
@@ -101,20 +110,22 @@ function render(): void {
 function renderGrade(): void {
   const q = busca.value.trim().toLowerCase();
   const st = fstatus.value;
-  let l = itens.filter((i) => atual === 'all' || i.categoria === atual);
-  if (st === 'ativas') l = l.filter((i) => !i.encerrada);
-  if (st === 'inscrito') l = l.filter((i) => i.feito || INSCRITOS.includes(i.status));
-  if (st === 'interesse') l = l.filter((i) => i.status === 'Interessado');
+  const feitas = atual === FEITAS;
+  let l = feitas ? itens.filter(realizada) : itens.filter((i) => !realizada(i) && (atual === 'all' || i.categoria === atual));
+  if (!feitas && st === 'ativas') l = l.filter((i) => !i.encerrada);
+  if (!feitas && st === 'interesse') l = l.filter((i) => i.status === 'Interessado');
   if (fmod.value) l = l.filter((i) => temModalidade(i, fmod.value) && mostraModalidade(i));
   if (q) l = l.filter((i) => [i.titulo, i.organizacao, i.area, i.por_que, i.local].join(' ').toLowerCase().includes(q));
   l.sort((a, b) =>
-    (Number(a.encerrada) - Number(b.encerrada)) ||
+    (feitas ? 0 : Number(a.encerrada) - Number(b.encerrada)) ||
     ((a.dias ?? 9999) - (b.dias ?? 9999)) ||
     (Number(b.aderencia === 'Alta') - Number(a.aderencia === 'Alta')));
 
   const g = $('grid');
   if (!l.length) {
-    g.innerHTML = `<div class="empty">${!itens.some((i) => i.categoria === atual) && atual !== 'all'
+    g.innerHTML = `<div class="empty">${feitas && !q && !fmod.value
+      ? 'Nenhuma inscrição marcada ainda. Abra uma vaga e marque “Já me inscrevi” (ou “Já enviei”, nas publicações) para ela vir para cá.'
+      : !itens.some((i) => i.categoria === atual) && atual !== 'all'
       ? 'Nenhuma oportunidade aberta nesta categoria agora. A varredura de sexta procura de novo.'
       : 'Nada com esses filtros.'}</div>`;
     return;
