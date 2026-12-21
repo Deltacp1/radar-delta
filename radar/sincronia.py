@@ -82,14 +82,15 @@ def ler() -> dict:
     return dados
 
 
-def salvar(chave: str, status: str, feito: bool, em: str) -> dict:
-    """Grava uma marcação; a mais recente vence. Tenta de novo se outro aparelho gravou junto."""
+def salvar(chave: str, status: str, feito: bool, em: str, aba: str = "", titulo: str = "", organizacao: str = "") -> dict:
+    """Grava uma marcação; a mais recente vence. Tenta de novo se outro aparelho gravou junto.
+    Aba, título e organização vão junto para o widget achar a linha da planilha sem calcular a chave."""
     for _ in range(3):
         dados, sha = _ler_com_sha()
         atual = dados.get(chave)
         if atual and atual.get("em", "") > em:
             break  # outro aparelho marcou depois: mantém a dele
-        dados[chave] = {"status": status, "feito": feito, "em": em}
+        dados[chave] = {"status": status, "feito": feito, "em": em, "aba": aba, "titulo": titulo, "organizacao": organizacao}
         corpo = {
             "message": f"Marcação: {chave} → {status}{' (feito)' if feito else ''}",
             "content": base64.b64encode(json.dumps(dados, ensure_ascii=False, indent=1, sort_keys=True).encode()).decode(),

@@ -204,7 +204,9 @@ class SincroniaTests(SimpleTestCase):
     def test_marcacao_mais_antiga_nao_sobrescreve(self):
         self.post({"chave": self.item["chave"], "status": "Inscrito", "feito": True, "em": "2026-12-21T10:00:00Z"})
         self.post({"chave": self.item["chave"], "status": "Nova", "feito": False, "em": "2026-12-20T10:00:00Z"})
-        self.assertTrue(self.repo["dados"][self.item["chave"]]["feito"])
+        m = self.repo["dados"][self.item["chave"]]
+        self.assertTrue(m["feito"])
+        self.assertEqual((m["aba"], m["titulo"]), (self.item["aba"], self.item["titulo"]))
 
     def test_status_invalido_recusado(self):
         r = self.post({"chave": self.item["chave"], "status": "Qualquer", "feito": True, "em": "2026-12-21T10:00:00Z"})

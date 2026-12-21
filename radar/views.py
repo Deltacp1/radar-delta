@@ -47,7 +47,7 @@ def marcacoes(request):
     if item is None or not isinstance(status, str) or status not in item["status_possiveis"] + [item["status"]] or not em:
         return JsonResponse({"erro": "Marcação inválida."}, status=400)
     try:
-        marcas = sincronia.salvar(item["chave"], status, bool(corpo.get("feito")), em[:40])
+        marcas = sincronia.salvar(item["chave"], status, bool(corpo.get("feito")), em[:40], item["aba"], item["titulo"], item["organizacao"])
     except Exception:  # GitHub fora do ar ou token sem permissão
         return JsonResponse({"erro": "Não consegui gravar no GitHub."}, status=502)
     return JsonResponse({"ok": True, "marcacoes": marcas})
